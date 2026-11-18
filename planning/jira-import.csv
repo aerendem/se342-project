@@ -1,0 +1,400 @@
+﻿"Work item ID","Work type","Summary","Description","Parent","Labels"
+"1","Epic","Kimlik ve yetkilendirme","Öğrenci kendi grubunun, danışman sorumlu olduğu grupların kayıtlarını güvenli biçimde yönetir.
+
+Kabul kriterleri:
+1. Öğrenci kendi grubunun, danışman sorumlu olduğu grupların kayıtlarını güvenli biçimde yönetir.
+Testler: inceleme/kanıt
+Yerel kimlik: E-01
+Planlanan sprint: Backlog","","odpt-e-01"
+"2","Epic","Grup ve proje yönetimi","En fazla iki kişilik gruplar, proje bilgileri ve danışman eşleştirmesi izlenir.
+
+Kabul kriterleri:
+1. En fazla iki kişilik gruplar, proje bilgileri ve danışman eşleştirmesi izlenir.
+Testler: inceleme/kanıt
+Yerel kimlik: E-02
+Planlanan sprint: Backlog","","odpt-e-02"
+"3","Epic","Görüşme planlama","Uygun saatler, talepler ve görüşme durumları tek ortamda tutulur.
+
+Kabul kriterleri:
+1. Uygun saatler, talepler ve görüşme durumları tek ortamda tutulur.
+Testler: inceleme/kanıt
+Yerel kimlik: E-03
+Planlanan sprint: Backlog","","odpt-e-03"
+"4","Epic","Görev takibi","Açıklama, son teslim tarihi ve ilerleme durumu görünür hale gelir.
+
+Kabul kriterleri:
+1. Açıklama, son teslim tarihi ve ilerleme durumu görünür hale gelir.
+Testler: inceleme/kanıt
+Yerel kimlik: E-04
+Planlanan sprint: Backlog","","odpt-e-04"
+"5","Epic","Teslim ve geri bildirim","Dosyalar sürümlenir; onay ve düzeltme geçmişi korunur.
+
+Kabul kriterleri:
+1. Dosyalar sürümlenir; onay ve düzeltme geçmişi korunur.
+Testler: inceleme/kanıt
+Yerel kimlik: E-05
+Planlanan sprint: Backlog","","odpt-e-05"
+"6","Epic","Kalite ve kullanıcı kabulü","Gereksinimler ölçülebilir testlere ve kabul kanıtlarına bağlanır.
+
+Kabul kriterleri:
+1. Gereksinimler ölçülebilir testlere ve kabul kanıtlarına bağlanır.
+Testler: inceleme/kanıt
+Yerel kimlik: E-06
+Planlanan sprint: Backlog","","odpt-e-06"
+"7","Epic","Sprint 4: proje ve veritabanı temeli","TypeScript 7, Bun, PostgreSQL, modeller, DB bağlantısı ve GitHub entegrasyonu hazırlanır.
+
+Kabul kriterleri:
+1. TypeScript 7, Bun, PostgreSQL, modeller, DB bağlantısı ve GitHub entegrasyonu hazırlanır.
+Testler: inceleme/kanıt
+Yerel kimlik: E-07
+Planlanan sprint: Backlog","","odpt-e-07"
+"8","Epic","Gereksinim analizi ve paydaş kararları","Amaç, kapsam, roller, açık sorular ve varsayımlar JIRA üzerinde gözden geçirilebilir.
+
+Kabul kriterleri:
+1. Amaç, kapsam, roller, açık sorular ve varsayımlar JIRA üzerinde gözden geçirilebilir.
+Testler: inceleme/kanıt
+Yerel kimlik: E-08
+Planlanan sprint: Backlog","","odpt-e-08"
+"9","Story","FR-01 | Kimlik doğrulama ve rol","Kullanıcı olarak hesabımla giriş yapıp rolüme uygun işlevleri görmek istiyorum.
+Kaynak: tasarım-varsayımı. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. Doğru bilgilerle giriş başarılıdır; yanlış parola ve olmayan hesap aynı genel hata mesajını üretir.
+2. Parolası henüz atanmamış örnek hesap giriş yapamaz; parola düz metin saklanmaz.
+3. Çıkıştan sonra önceki oturumla korunan kaynağa erişim 401 döndürür; kayıt sırasında danışman rolü seçilemez.
+Testler: TC-01
+Yerel kimlik: FR-01
+Planlanan sprint: Backlog","1","odpt-fr-01"
+"10","Story","FR-02 | En fazla iki kişilik grup","Öğrenci olarak tek başıma veya bir diğer öğrenciyle grup oluşturmak istiyorum.
+Kaynak: ödev. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. Grup oluşturan öğrenci ilk üyedir; grup bir veya iki öğrenciden oluşur.
+2. Üçüncü üye eklenemez; eşzamanlı iki ekleme girişimi de sınırı aşamaz.
+3. Bir öğrenci aynı anda yalnızca bir gruba üyedir (V-01 varsayımı).
+Testler: TC-02, DB-01, DB-02, DB-03, DB-04
+Yerel kimlik: FR-02
+Planlanan sprint: Backlog","2","odpt-fr-02"
+"11","Story","FR-03 | Proje bilgileri","Öğrenci olarak grubumun proje başlığı ve açıklamasını kaydetmek istiyorum.
+Kaynak: ödev. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. Başlık 1–200, açıklama 1–5000 karakterdir; yalnız boşluk kabul edilmez.
+2. Grubun en fazla bir projesi vardır (V-02); kaydetme ve yeniden okuma aynı bilgileri verir.
+Testler: TC-03, DB-05
+Yerel kimlik: FR-03
+Planlanan sprint: Backlog","2","odpt-fr-03"
+"12","Story","FR-04 | Danışman eşleştirmesi","Danışman olarak sorumlu olduğum grupları görmek istiyorum.
+Kaynak: ödev. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. Gruba yalnız danışman rolündeki kullanıcı eşleştirilebilir.
+2. Eşleştirme yapılmadan gruba görev veya görüşme talebi oluşturulamaz.
+3. Danışman değiştirme MVP dışıdır; gerçek sorumluluk ataması paydaşla netleştirilecektir (Q-02).
+Testler: TC-04, DB-06, DB-07
+Yerel kimlik: FR-04
+Planlanan sprint: Backlog","2","odpt-fr-04"
+"13","Story","FR-05 | Uygun görüşme saatleri","Danışman olarak başlangıç ve bitişi bulunan uygun saatler tanımlamak istiyorum.
+Kaynak: ödev. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. Bitiş başlangıçtan sonradır; saatler zaman dilimi bilgisiyle saklanır.
+2. Aynı danışmanın saatleri çakışamaz; bitişe eşit başlangıç serbesttir.
+3. Başka danışmanın aynı saate uygunluk tanımlaması engellenmez.
+Testler: TC-05, DB-08, DB-09
+Yerel kimlik: FR-05
+Planlanan sprint: Backlog","3","odpt-fr-05"
+"14","Story","FR-06 | Görüşme talebi","Öğrenci olarak danışmanımın uygun bir saati için görüşme talep etmek istiyorum.
+Kaynak: ödev. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. Talep kendi grubu ve o grubun danışmanının gelecekteki saati için oluşturulur.
+2. Yeni talep pending durumundadır; aynı saate en fazla bir pending veya approved talep bulunur.
+3. Eşzamanlı taleplerden yalnız biri saati ayırır.
+Testler: TC-06, DB-10, DB-11, DB-12
+Yerel kimlik: FR-06
+Planlanan sprint: Backlog","3","odpt-fr-06"
+"15","Story","FR-07 | Görüşme kararı ve takip","Danışman olarak talebi onaylamak veya reddetmek; öğrenci olarak sonucu takip etmek istiyorum.
+Kaynak: tasarım-varsayımı. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. pending talep approved, rejected veya cancelled olabilir; approved yalnız cancelled olabilir.
+2. Reddedilmiş/iptal edilmiş kayıt korunur, aynı saatte yeni talep oluşturulabilir.
+3. İptal yeni bir saat talebi gerektirir; eski kayıt yeniden etkinleştirilemez.
+Testler: TC-07, DB-13
+Yerel kimlik: FR-07
+Planlanan sprint: Backlog","3","odpt-fr-07"
+"16","Story","FR-08 | Açıklamalı ve tarihli görev","Danışman olarak sorumlu olduğum gruba açıklaması ve son teslim tarihi bulunan görev atamak istiyorum.
+Kaynak: ödev. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. Başlık 1–200, açıklama 1–5000 karakterdir; son teslim tarihi oluşturma zamanından sonradır.
+2. Görevi yalnız grubun danışmanı atayabilir; başka danışman kimliği reddedilir.
+Testler: TC-08, DB-14, DB-15
+Yerel kimlik: FR-08
+Planlanan sprint: Backlog","4","odpt-fr-08"
+"17","Story","FR-09 | Görev ilerlemesini görüntüleme","Grup üyesi veya danışman olarak görevlerin ilerlemesini görmek istiyorum.
+Kaynak: ödev. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. Durumlar todo, in_progress, submitted, revision_requested ve approved olarak gösterilir.
+2. Son teslim sürümü ve kararı durumu belirler; eski sürüm kararı yeni sürüm durumunu değiştirmez.
+3. Öğrenci başlatma işareti koyabilir; approved durumu yalnız danışman kararıyla oluşur.
+Testler: TC-09, DB-16
+Yerel kimlik: FR-09
+Planlanan sprint: Backlog","4","odpt-fr-09"
+"18","Story","FR-10 | Dosya teslimi","Öğrenci olarak kendi grubumun görevine çalışma dosyalarını yüklemek istiyorum.
+Kaynak: ödev. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. Teslim bir işlem içinde 1–5 dosya içerir; dosya başına 1 bayt–20 MiB sınırı vardır (V-06).
+2. PDF, ZIP veya DOCX dosyası kabul edilir; gerçek içerik türü API tarafından doğrulanır.
+3. Dosyalar özel depoda tutulur; erişim yetkili indirme üzerinden sağlanır, tarayıcıya depolama anahtarı verilmez.
+Testler: TC-10, DB-17, DB-18
+Yerel kimlik: FR-10
+Planlanan sprint: Backlog","5","odpt-fr-10"
+"19","Story","FR-11 | Teslim inceleme ve karar","Danışman olarak teslimi inceleyip gerekçeli onay veya düzeltme kararı vermek istiyorum.
+Kaynak: ödev. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. Kararı yalnız görevin danışmanı ve en güncel sürüm için verebilir.
+2. Her sürüme tek karar verilir; 1–5000 karakter geri bildirim zorunludur (V-07).
+3. Karar ve geri bildirim kaydedildikten sonra değiştirilmez.
+Testler: TC-11, DB-19, DB-20
+Yerel kimlik: FR-11
+Planlanan sprint: Backlog","5","odpt-fr-11"
+"20","Story","FR-12 | Teslim sürümleri ve geçmiş","Öğrenci olarak düzeltme sonrası yeni sürüm yüklemek ve eski teslimleri görmek istiyorum.
+Kaynak: ödev. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. Sürümler görev içinde 1'den başlayarak artar; önceki dosya/teslim/geri bildirim değiştirilemez veya silinemez.
+2. İlk teslimden sonra yeni sürüm yalnız revision_requested kararından sonra oluşturulur.
+3. approved veya incelenmeyi bekleyen teslim üzerine yeni sürüm açılamaz (V-05).
+Testler: TC-12, DB-21, DB-22
+Yerel kimlik: FR-12
+Planlanan sprint: Backlog","5","odpt-fr-12"
+"21","Story","FR-13 | Geç teslim politikası","Danışman olarak geç gelen teslimleri ayırt edebilmek istiyorum.
+Kaynak: tasarım-varsayımı. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. Geç teslim kabul edilir ve is_late=true işaretlenir; otomatik not/ceza uygulanmaz.
+2. Teslim zamanı sunucuda üretilir; submitted_at > due_at_snapshot ise geçtir, eşitlik geç değildir.
+3. Teslimdeki son tarih saklanır; sonraki tarih değişikliği geçmişin geçlik bilgisini değiştirmez.
+Testler: TC-13, DB-23
+Yerel kimlik: FR-13
+Planlanan sprint: Backlog","5","odpt-fr-13"
+"22","Story","FR-14 | Öğrencinin grup bazında erişimi","Öğrenci olarak yalnız kendi grubuma ait proje, görev, görüşme ve teslim kayıtlarına erişmek istiyorum.
+Kaynak: ödev. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. Listeleme, ayrıntı, güncelleme ve indirme yolları kimliği doğrulanmış kullanıcının grubuna göre filtrelenir.
+2. Başka grubun kayıt kimliğiyle erişim 404 döndürür ve veri sızdırmaz.
+3. Başka grubun görevine teslim oluşturmak veritabanında da reddedilir.
+Testler: TC-14, DB-24, DB-25
+Yerel kimlik: FR-14
+Planlanan sprint: Backlog","1","odpt-fr-14"
+"23","Story","FR-15 | Danışmanın sorumluluk sınırı","Danışman olarak yalnız sorumluluğumdaki grupları yönetmek istiyorum.
+Kaynak: ödev. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. Başka danışmanın grubuna görev ve teslim kararı oluşturulamaz.
+2. Sorumlu olunmayan grubun ayrıntısı ve dosyası da görüntülenmez (V-08).
+3. API kullanıcı kimliğini istek gövdesinden değil doğrulanmış oturumdan alır.
+Testler: TC-15, DB-14, DB-19, DB-25
+Yerel kimlik: FR-15
+Planlanan sprint: Backlog","1","odpt-fr-15"
+"24","Story","NFR-01 | Güvenlik hedefleri","Kullanıcı olarak hesap ve dosyalarımın güvenli korunmasını istiyorum.
+Kaynak: tasarım-varsayımı. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. Üretimde HTTPS; parola Argon2id; oturum HttpOnly, Secure ve SameSite cookie ile yönetilir.
+2. Yetkisiz oturum 401; grup dışı kaynak 404; SQL parametreli sorgularla çalışır.
+3. Giriş endpointi aynı IP için 15 dakikada 10 başarısız denemeden sonra 429 döndürür.
+Testler: TC-16
+Yerel kimlik: NFR-01
+Planlanan sprint: Backlog","6","odpt-nfr-01"
+"25","Story","NFR-02 | Veri bütünlüğü ve eşzamanlılık","Kullanıcı olarak eşzamanlı işlemlerde grup, saat ve sürüm kurallarının korunmasını istiyorum.
+Kaynak: tasarım-varsayımı. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. İki kişi sınırı ve tek aktif görüşme kuralı eşzamanlı yazmalarda korunur.
+2. Teslim ve dosyalar atomik kaydedilir; dosyasız teslim veya başarısız işlemden kalan kısmi kayıt bulunmaz.
+3. Migration tekrarı veri kaybetmez; uygulanmış migration değişirse komut hata verir.
+Testler: TC-17, DB-04, DB-12, DB-17, DB-26
+Yerel kimlik: NFR-02
+Planlanan sprint: Backlog","6","odpt-nfr-02"
+"26","Story","NFR-03 | Performans hedefi","Kullanıcı olarak temel listelerin makul sürede açılmasını istiyorum.
+Kaynak: tasarım-varsayımı. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. Önerilen referans ortam: 2 CPU/4 GB RAM, PostgreSQL 16, 100 eşzamanlı kullanıcı ve 10000 görev.
+2. Dosya aktarımı hariç listeleme isteklerinde p95 < 2 saniye, hata oranı < %1 olmalıdır.
+3. Hedef paydaş onayı bekler; yük testi henüz yürütülmedi.
+Testler: TC-18
+Yerel kimlik: NFR-03
+Planlanan sprint: Backlog","6","odpt-nfr-03"
+"27","Story","NFR-04 | Kullanılabilirlik ve erişilebilirlik","Kullanıcı olarak işlemleri anlaşılır ve klavyeyle erişilebilir arayüzde tamamlamak istiyorum.
+Kaynak: tasarım-varsayımı. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. Türkçe alan etiketleri, görünür klavye odağı ve alana bağlı hata mesajları bulunur.
+2. 360px ve 1280px genişliklerde temel akışlarda yatay taşma oluşmaz.
+3. Temsilci iki öğrenci ve bir danışman temel üç akışı yönlendirme olmadan tamamlar.
+Testler: TC-19
+Yerel kimlik: NFR-04
+Planlanan sprint: Backlog","6","odpt-nfr-04"
+"28","Story","NFR-05 | Yedekleme ve geri yükleme","Proje ekibi olarak veri kaybında sistemi geri yükleyebilmek istiyoruz.
+Kaynak: tasarım-varsayımı. Tasarım varsayımları paydaş onayı bekler.
+
+Kabul kriterleri:
+1. Önerilen hedef: günlük DB ve dosya yedeği, RPO <= 24 saat, RTO <= 2 saat.
+2. Yedek farklı konuma alınır; DB ve dosya sayıları/özetleri örnek geri yüklemede eşleşir.
+3. Bu hedefler ve saklama süresi paydaş onayı bekler; işletim otomasyonu henüz kurulmadı.
+Testler: TC-20
+Yerel kimlik: NFR-05
+Planlanan sprint: Backlog","6","odpt-nfr-05"
+"29","Task","Q-01 | Grup üyeliği ve ikinci üye katılımını netleştir","Öğrenci birden fazla grupta olabilir mi? İkinci üye daveti nasıl kabul eder? Üye ayrılması ne zamana kadar serbest?
+Öneri (onaylanmadı): V-01: Tek grup; ikinci üye açıkça kabul eder. Üye transferi ve gruptan ayrılma MVP dışında.
+
+Kabul kriterleri:
+1. Paydaş görüşü, karar tarihi ve gerekçesi kaydedilir; etkilenen gereksinim ve testler güncellenir.
+Testler: inceleme/kanıt
+Yerel kimlik: Q-01
+Planlanan sprint: Backlog","8","odpt-q-01"
+"30","Task","Q-02 | Danışman eşleştirme yetkisini netleştir","Gruba danışmanı kim atar ve danışman değişebilir mi?
+Öneri (onaylanmadı): V-02: Bir grup/bir proje/bir danışman. İlk eşleştirme danışmanın kabulüyle API tarafından yapılır; değişiklik MVP dışında. Veritabanı eşleşmeyi saklar, onay arayüzü henüz yok.
+
+Kabul kriterleri:
+1. Paydaş görüşü, karar tarihi ve gerekçesi kaydedilir; etkilenen gereksinim ve testler güncellenir.
+Testler: inceleme/kanıt
+Yerel kimlik: Q-02
+Planlanan sprint: Backlog","8","odpt-q-02"
+"31","Task","Q-03 | Görüşme onayı ve iptal politikasını netleştir","Talep otomatik mi onaylanır? İptal için zaman sınırı var mı?
+Öneri (onaylanmadı): V-03: Danışman onayı gerekir; gelecekteki saatler talep edilir. İptal kaydı korunur. İptal zaman sınırı için paydaş kararı beklenir.
+
+Kabul kriterleri:
+1. Paydaş görüşü, karar tarihi ve gerekçesi kaydedilir; etkilenen gereksinim ve testler güncellenir.
+Testler: inceleme/kanıt
+Yerel kimlik: Q-03
+Planlanan sprint: Backlog","8","odpt-q-03"
+"32","Task","Q-04 | Geç teslim ve son tarih değişikliğini netleştir","Geç teslim engellenecek mi, ceza uygulanacak mı? Düzeltme için ayrı tarih atanacak mı?
+Öneri (onaylanmadı): V-04: Geç teslim kabul edilir, yalnız işaretlenir. Teslim anındaki tarih korunur; otomatik not/ceza yok.
+
+Kabul kriterleri:
+1. Paydaş görüşü, karar tarihi ve gerekçesi kaydedilir; etkilenen gereksinim ve testler güncellenir.
+Testler: inceleme/kanıt
+Yerel kimlik: Q-04
+Planlanan sprint: Backlog","8","odpt-q-04"
+"33","Task","Q-05 | Onaylı teslim ve sürüm kilidini netleştir","Onaylı teslim değiştirilebilir mi; karar geri alınabilir mi?
+Öneri (onaylanmadı): V-05: Kayıtlar değişmez; yeni sürüm yalnız düzeltme isteğinden sonra açılır. Onay geri alma MVP dışında.
+
+Kabul kriterleri:
+1. Paydaş görüşü, karar tarihi ve gerekçesi kaydedilir; etkilenen gereksinim ve testler güncellenir.
+Testler: inceleme/kanıt
+Yerel kimlik: Q-05
+Planlanan sprint: Backlog","8","odpt-q-05"
+"34","Task","Q-06 | Dosya biçimlerini ve sınırlarını netleştir","Hangi dosya türleri, toplam boyut ve dosya sayısı bekleniyor?
+Öneri (onaylanmadı): V-06: Teslim başına 1–5 PDF/ZIP/DOCX; dosya başına en fazla 20 MiB; içerik doğrulaması API'de.
+
+Kabul kriterleri:
+1. Paydaş görüşü, karar tarihi ve gerekçesi kaydedilir; etkilenen gereksinim ve testler güncellenir.
+Testler: inceleme/kanıt
+Yerel kimlik: Q-06
+Planlanan sprint: Backlog","8","odpt-q-06"
+"35","Task","Q-07 | Geri bildirim ve görev durumlarını netleştir","Düzeltme ve onayda gerekçe zorunlu mu; durumu kim günceller?
+Öneri (onaylanmadı): V-07: Her kararda geri bildirim zorunlu; son sürümün kararı görev durumunu belirler.
+
+Kabul kriterleri:
+1. Paydaş görüşü, karar tarihi ve gerekçesi kaydedilir; etkilenen gereksinim ve testler güncellenir.
+Testler: inceleme/kanıt
+Yerel kimlik: Q-07
+Planlanan sprint: Backlog","8","odpt-q-07"
+"36","Task","Q-08 | Hesap, görünürlük ve kabul hedeflerini netleştir","Hesaplar nasıl açılır? Danışman diğer grupları görebilir mi? Kabulü kim yapacak?
+Öneri (onaylanmadı): V-08: Hesap rolleri güvenilir sunucuda atanır, danışman yalnız kendi gruplarını görür. UAT temsilcileri ve sayısal kalite hedefleri onay bekler.
+
+Kabul kriterleri:
+1. Paydaş görüşü, karar tarihi ve gerekçesi kaydedilir; etkilenen gereksinim ve testler güncellenir.
+Testler: inceleme/kanıt
+Yerel kimlik: Q-08
+Planlanan sprint: Backlog","8","odpt-q-08"
+"37","Task","S4-01 | TypeScript 7 ve Bun web proje temelini oluştur","Sprint 4 teslimi. Kanıt: package.json, bun.lock, tsconfig.json
+
+Kabul kriterleri:
+1. TypeScript tam sürümü 7.0.2 ve Bun 1.4.4 kilitlenir.
+2. bun install --frozen-lockfile ve bun run typecheck başarılıdır.
+Testler: inceleme/kanıt
+Yerel kimlik: S4-01
+Planlanan sprint: Sprint 4","7","odpt-s4-01"
+"38","Task","S4-02 | PostgreSQL veritabanını ve ilişkisel şemayı oluştur","Sprint 4 teslimi. Kanıt: database/migrations/001_initial.sql; bun run test:db
+
+Kabul kriterleri:
+1. 10 alan tablosu; PK, FK, CHECK, UNIQUE ve gerekli indeksler oluşturulur.
+2. İki kişilik grup sınırı ve teslim geçmişi kısıtları gerçek DB'de doğrulanır.
+Testler: inceleme/kanıt
+Yerel kimlik: S4-02
+Planlanan sprint: Sprint 4","7","odpt-s4-02"
+"39","Task","S4-03 | Drizzle modellerini ve Bun DB bağlantısını oluştur","Sprint 4 teslimi. Kanıt: src/db/schema.ts, src/db/client.ts, scripts/check-db.ts
+
+Kabul kriterleri:
+1. Tüm tablolar için TypeScript modelleri ve çıkarılan tipler tanımlıdır.
+2. bun run db:check model sorgusuyla örnek projeleri okur.
+Testler: inceleme/kanıt
+Yerel kimlik: S4-03
+Planlanan sprint: Sprint 4","7","odpt-s4-03"
+"40","Task","S4-04 | Migration ve örnek veri komutlarını hazırla","Sprint 4 teslimi. Kanıt: scripts/migrate.ts, scripts/seed.ts
+
+Kabul kriterleri:
+1. Migration ve seed ikinci kez çalıştırıldığında çoğaltma veya veri kaybı olmaz.
+2. Örnek hesaplar gerçek kişi verisi veya kullanılabilir parola içermez.
+Testler: inceleme/kanıt
+Yerel kimlik: S4-04
+Planlanan sprint: Sprint 4","7","odpt-s4-04"
+"41","Task","S4-05 | Veritabanı entegrasyon ve eşzamanlılık testlerini çalıştır","Sprint 4 teslimi. Kanıt: tests/database; docs/testing.md
+
+Kabul kriterleri:
+1. Testler _test adlı ayrı veritabanında çalışır.
+2. Pozitif, negatif, sınır ve eşzamanlılık sonuçları kaydedilir.
+Testler: inceleme/kanıt
+Yerel kimlik: S4-05
+Planlanan sprint: Sprint 4","7","odpt-s4-05"
+"42","Task","S4-06 | GitHub deposu ve CI doğrulamasını hazırla","Sprint 4 teslimi. Kanıt: https://github.com/aerendem/se342-project; .github/workflows/ci.yml
+
+Kabul kriterleri:
+1. Kod ve belgeler GitHub deposunda sürümlenir.
+2. Push/PR sonrasında TypeScript ve PostgreSQL testlerini çalıştıran GitHub Actions işi bulunur.
+Testler: inceleme/kanıt
+Yerel kimlik: S4-06
+Planlanan sprint: Sprint 4","7","odpt-s4-06"
+"43","Task","S4-07 | JIRA–GitHub geliştirme bağlantısını kur","Sprint 4 teslimi. Kanıt: JIRA development panel ve GitHub bağlantı kaydı; entegrasyon doğrulanmadan Done yapılmaz
+
+Kabul kriterleri:
+1. JIRA projesinde GitHub depo bağlantısı bulunur.
+2. GitHub for Atlassian yetkilendirmesi yapılır ve iş anahtarlı branch/commit/PR JIRA'da doğrulanır.
+Testler: inceleme/kanıt
+Yerel kimlik: S4-07
+Planlanan sprint: Sprint 4","7","odpt-s4-07"
+"44","Task","S4-08 | UML, gereksinim ve test izlenebilirlik belgelerini sürümle","Sprint 4 teslimi. Kanıt: docs/requirements.md, docs/design.md, docs/testing.md, planning/traceability.csv
+
+Kabul kriterleri:
+1. Amaç, kapsam, roller, işlevsel/işlevsel olmayan gereksinimler ve açık sorular belgelenir.
+2. Kullanım senaryosu, sınıf/veri modeli, durum ve sıralama diyagramları bulunur.
+3. Her gereksinim en az bir kabul kriterine ve test kimliğine bağlıdır.
+Testler: inceleme/kanıt
+Yerel kimlik: S4-08
+Planlanan sprint: Sprint 4","7","odpt-s4-08"
+"45","Task","Amaç, kapsam, roller ve LLM kullanım kaydı","Ödevin problemi: görüşme, görev, teslim ve geri bildirimlerin farklı kanallarda dağılması. Amaç: bu kayıtları tek ortamda izlemek. Roller: öğrenci ve danışman. Kapsam: grup/proje, danışman eşleştirmesi, görüşmeler, görevler, sürümlü teslimler ve yetkilendirme. Kapsam dışı: notlandırma, görüntülü görüşme, üniversite SSO/OBS, ödeme, yönetici arayüzü. LLM: Codex gereksinim, şema, kod ve test taslağı üretti; varsayımlar kesin kuraldan ayrıldı, PostgreSQL testleriyle kod doğrulandı; paydaş kabulü yapılmadı. Ayrıntı: docs/requirements.md.
+
+Kabul kriterleri:
+1. Amaç, kapsam, roller, iş kuralları ve açık sorular JIRA üzerinde erişilebilir.
+2. Öğretim üyesi projeyi görüntüleme yetkisiyle davet edilir.
+Testler: inceleme/kanıt
+Yerel kimlik: AN-01
+Planlanan sprint: Backlog","8","odpt-an-01"
+"46","Task","Test tasarımı, hata yönetimi ve kullanıcı kabul planı","docs/testing.md ve planning/traceability.csv üzerinden gereksinim–test ilişkilerini takip et. Hata kaydı: sürüm/ortam, ön koşul, yeniden üretme adımları, beklenen/gerçek sonuç, önem, kanıt ve yeniden test. UAT: grup oluşturma → görüşme → görev → teslim → düzeltme → yeni sürüm → onay. Birim, entegrasyon, sistem ve kabul testlerini her story ile birlikte planla.
+
+Kabul kriterleri:
+1. Her gereksinim testle eşleştirilir; çalıştırılmayan testler taslak olarak işaretlenir.
+2. UAT ve yük testi yapılmadan karşılandı olarak raporlanmaz.
+Testler: TC-01, TC-02, DB-01, DB-02, DB-03, DB-04, TC-03, DB-05, TC-04, DB-06, DB-07, TC-05, DB-08, DB-09, TC-06, DB-10, DB-11, DB-12, TC-07, DB-13, TC-08, DB-14, DB-15, TC-09, DB-16, TC-10, DB-17, DB-18, TC-11, DB-19, DB-20, TC-12, DB-21, DB-22, TC-13, DB-23, TC-14, DB-24, DB-25, TC-15, DB-14, DB-19, DB-25, TC-16, TC-17, DB-04, DB-12, DB-17, DB-26, TC-18, TC-19, TC-20
+Yerel kimlik: QA-01
+Planlanan sprint: Backlog","6","odpt-qa-01"

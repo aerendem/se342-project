@@ -1,0 +1,728 @@
+[
+  {
+    "id": "E-01",
+    "type": "Epic",
+    "parent": "",
+    "summary": "Kimlik ve yetkilendirme",
+    "description": "Öğrenci kendi grubunun, danışman sorumlu olduğu grupların kayıtlarını güvenli biçimde yönetir.",
+    "acceptance": [
+      "Öğrenci kendi grubunun, danışman sorumlu olduğu grupların kayıtlarını güvenli biçimde yönetir."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
+    "id": "E-02",
+    "type": "Epic",
+    "parent": "",
+    "summary": "Grup ve proje yönetimi",
+    "description": "En fazla iki kişilik gruplar, proje bilgileri ve danışman eşleştirmesi izlenir.",
+    "acceptance": [
+      "En fazla iki kişilik gruplar, proje bilgileri ve danışman eşleştirmesi izlenir."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
+    "id": "E-03",
+    "type": "Epic",
+    "parent": "",
+    "summary": "Görüşme planlama",
+    "description": "Uygun saatler, talepler ve görüşme durumları tek ortamda tutulur.",
+    "acceptance": [
+      "Uygun saatler, talepler ve görüşme durumları tek ortamda tutulur."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
+    "id": "E-04",
+    "type": "Epic",
+    "parent": "",
+    "summary": "Görev takibi",
+    "description": "Açıklama, son teslim tarihi ve ilerleme durumu görünür hale gelir.",
+    "acceptance": [
+      "Açıklama, son teslim tarihi ve ilerleme durumu görünür hale gelir."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
+    "id": "E-05",
+    "type": "Epic",
+    "parent": "",
+    "summary": "Teslim ve geri bildirim",
+    "description": "Dosyalar sürümlenir; onay ve düzeltme geçmişi korunur.",
+    "acceptance": [
+      "Dosyalar sürümlenir; onay ve düzeltme geçmişi korunur."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
+    "id": "E-06",
+    "type": "Epic",
+    "parent": "",
+    "summary": "Kalite ve kullanıcı kabulü",
+    "description": "Gereksinimler ölçülebilir testlere ve kabul kanıtlarına bağlanır.",
+    "acceptance": [
+      "Gereksinimler ölçülebilir testlere ve kabul kanıtlarına bağlanır."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
+    "id": "E-07",
+    "type": "Epic",
+    "parent": "",
+    "summary": "Sprint 4: proje ve veritabanı temeli",
+    "description": "TypeScript 7, Bun, PostgreSQL, modeller, DB bağlantısı ve GitHub entegrasyonu hazırlanır.",
+    "acceptance": [
+      "TypeScript 7, Bun, PostgreSQL, modeller, DB bağlantısı ve GitHub entegrasyonu hazırlanır."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
+    "id": "E-08",
+    "type": "Epic",
+    "parent": "",
+    "summary": "Gereksinim analizi ve paydaş kararları",
+    "description": "Amaç, kapsam, roller, açık sorular ve varsayımlar JIRA üzerinde gözden geçirilebilir.",
+    "acceptance": [
+      "Amaç, kapsam, roller, açık sorular ve varsayımlar JIRA üzerinde gözden geçirilebilir."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
+    "id": "FR-01",
+    "type": "Story",
+    "parent": "E-01",
+    "summary": "FR-01 | Kimlik doğrulama ve rol",
+    "description": "Kullanıcı olarak hesabımla giriş yapıp rolüme uygun işlevleri görmek istiyorum.\nKaynak: tasarım-varsayımı. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "Doğru bilgilerle giriş başarılıdır; yanlış parola ve olmayan hesap aynı genel hata mesajını üretir.",
+      "Parolası henüz atanmamış örnek hesap giriş yapamaz; parola düz metin saklanmaz.",
+      "Çıkıştan sonra önceki oturumla korunan kaynağa erişim 401 döndürür; kayıt sırasında danışman rolü seçilemez."
+    ],
+    "tests": [
+      "TC-01"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "FR-02",
+    "type": "Story",
+    "parent": "E-02",
+    "summary": "FR-02 | En fazla iki kişilik grup",
+    "description": "Öğrenci olarak tek başıma veya bir diğer öğrenciyle grup oluşturmak istiyorum.\nKaynak: ödev. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "Grup oluşturan öğrenci ilk üyedir; grup bir veya iki öğrenciden oluşur.",
+      "Üçüncü üye eklenemez; eşzamanlı iki ekleme girişimi de sınırı aşamaz.",
+      "Bir öğrenci aynı anda yalnızca bir gruba üyedir (V-01 varsayımı)."
+    ],
+    "tests": [
+      "TC-02",
+      "DB-01",
+      "DB-02",
+      "DB-03",
+      "DB-04"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "FR-03",
+    "type": "Story",
+    "parent": "E-02",
+    "summary": "FR-03 | Proje bilgileri",
+    "description": "Öğrenci olarak grubumun proje başlığı ve açıklamasını kaydetmek istiyorum.\nKaynak: ödev. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "Başlık 1–200, açıklama 1–5000 karakterdir; yalnız boşluk kabul edilmez.",
+      "Grubun en fazla bir projesi vardır (V-02); kaydetme ve yeniden okuma aynı bilgileri verir."
+    ],
+    "tests": [
+      "TC-03",
+      "DB-05"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "FR-04",
+    "type": "Story",
+    "parent": "E-02",
+    "summary": "FR-04 | Danışman eşleştirmesi",
+    "description": "Danışman olarak sorumlu olduğum grupları görmek istiyorum.\nKaynak: ödev. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "Gruba yalnız danışman rolündeki kullanıcı eşleştirilebilir.",
+      "Eşleştirme yapılmadan gruba görev veya görüşme talebi oluşturulamaz.",
+      "Danışman değiştirme MVP dışıdır; gerçek sorumluluk ataması paydaşla netleştirilecektir (Q-02)."
+    ],
+    "tests": [
+      "TC-04",
+      "DB-06",
+      "DB-07"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "FR-05",
+    "type": "Story",
+    "parent": "E-03",
+    "summary": "FR-05 | Uygun görüşme saatleri",
+    "description": "Danışman olarak başlangıç ve bitişi bulunan uygun saatler tanımlamak istiyorum.\nKaynak: ödev. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "Bitiş başlangıçtan sonradır; saatler zaman dilimi bilgisiyle saklanır.",
+      "Aynı danışmanın saatleri çakışamaz; bitişe eşit başlangıç serbesttir.",
+      "Başka danışmanın aynı saate uygunluk tanımlaması engellenmez."
+    ],
+    "tests": [
+      "TC-05",
+      "DB-08",
+      "DB-09"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "FR-06",
+    "type": "Story",
+    "parent": "E-03",
+    "summary": "FR-06 | Görüşme talebi",
+    "description": "Öğrenci olarak danışmanımın uygun bir saati için görüşme talep etmek istiyorum.\nKaynak: ödev. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "Talep kendi grubu ve o grubun danışmanının gelecekteki saati için oluşturulur.",
+      "Yeni talep pending durumundadır; aynı saate en fazla bir pending veya approved talep bulunur.",
+      "Eşzamanlı taleplerden yalnız biri saati ayırır."
+    ],
+    "tests": [
+      "TC-06",
+      "DB-10",
+      "DB-11",
+      "DB-12"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "FR-07",
+    "type": "Story",
+    "parent": "E-03",
+    "summary": "FR-07 | Görüşme kararı ve takip",
+    "description": "Danışman olarak talebi onaylamak veya reddetmek; öğrenci olarak sonucu takip etmek istiyorum.\nKaynak: tasarım-varsayımı. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "pending talep approved, rejected veya cancelled olabilir; approved yalnız cancelled olabilir.",
+      "Reddedilmiş/iptal edilmiş kayıt korunur, aynı saatte yeni talep oluşturulabilir.",
+      "İptal yeni bir saat talebi gerektirir; eski kayıt yeniden etkinleştirilemez."
+    ],
+    "tests": [
+      "TC-07",
+      "DB-13"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "FR-08",
+    "type": "Story",
+    "parent": "E-04",
+    "summary": "FR-08 | Açıklamalı ve tarihli görev",
+    "description": "Danışman olarak sorumlu olduğum gruba açıklaması ve son teslim tarihi bulunan görev atamak istiyorum.\nKaynak: ödev. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "Başlık 1–200, açıklama 1–5000 karakterdir; son teslim tarihi oluşturma zamanından sonradır.",
+      "Görevi yalnız grubun danışmanı atayabilir; başka danışman kimliği reddedilir."
+    ],
+    "tests": [
+      "TC-08",
+      "DB-14",
+      "DB-15"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "FR-09",
+    "type": "Story",
+    "parent": "E-04",
+    "summary": "FR-09 | Görev ilerlemesini görüntüleme",
+    "description": "Grup üyesi veya danışman olarak görevlerin ilerlemesini görmek istiyorum.\nKaynak: ödev. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "Durumlar todo, in_progress, submitted, revision_requested ve approved olarak gösterilir.",
+      "Son teslim sürümü ve kararı durumu belirler; eski sürüm kararı yeni sürüm durumunu değiştirmez.",
+      "Öğrenci başlatma işareti koyabilir; approved durumu yalnız danışman kararıyla oluşur."
+    ],
+    "tests": [
+      "TC-09",
+      "DB-16"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "FR-10",
+    "type": "Story",
+    "parent": "E-05",
+    "summary": "FR-10 | Dosya teslimi",
+    "description": "Öğrenci olarak kendi grubumun görevine çalışma dosyalarını yüklemek istiyorum.\nKaynak: ödev. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "Teslim bir işlem içinde 1–5 dosya içerir; dosya başına 1 bayt–20 MiB sınırı vardır (V-06).",
+      "PDF, ZIP veya DOCX dosyası kabul edilir; gerçek içerik türü API tarafından doğrulanır.",
+      "Dosyalar özel depoda tutulur; erişim yetkili indirme üzerinden sağlanır, tarayıcıya depolama anahtarı verilmez."
+    ],
+    "tests": [
+      "TC-10",
+      "DB-17",
+      "DB-18"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "FR-11",
+    "type": "Story",
+    "parent": "E-05",
+    "summary": "FR-11 | Teslim inceleme ve karar",
+    "description": "Danışman olarak teslimi inceleyip gerekçeli onay veya düzeltme kararı vermek istiyorum.\nKaynak: ödev. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "Kararı yalnız görevin danışmanı ve en güncel sürüm için verebilir.",
+      "Her sürüme tek karar verilir; 1–5000 karakter geri bildirim zorunludur (V-07).",
+      "Karar ve geri bildirim kaydedildikten sonra değiştirilmez."
+    ],
+    "tests": [
+      "TC-11",
+      "DB-19",
+      "DB-20"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "FR-12",
+    "type": "Story",
+    "parent": "E-05",
+    "summary": "FR-12 | Teslim sürümleri ve geçmiş",
+    "description": "Öğrenci olarak düzeltme sonrası yeni sürüm yüklemek ve eski teslimleri görmek istiyorum.\nKaynak: ödev. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "Sürümler görev içinde 1'den başlayarak artar; önceki dosya/teslim/geri bildirim değiştirilemez veya silinemez.",
+      "İlk teslimden sonra yeni sürüm yalnız revision_requested kararından sonra oluşturulur.",
+      "approved veya incelenmeyi bekleyen teslim üzerine yeni sürüm açılamaz (V-05)."
+    ],
+    "tests": [
+      "TC-12",
+      "DB-21",
+      "DB-22"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "FR-13",
+    "type": "Story",
+    "parent": "E-05",
+    "summary": "FR-13 | Geç teslim politikası",
+    "description": "Danışman olarak geç gelen teslimleri ayırt edebilmek istiyorum.\nKaynak: tasarım-varsayımı. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "Geç teslim kabul edilir ve is_late=true işaretlenir; otomatik not/ceza uygulanmaz.",
+      "Teslim zamanı sunucuda üretilir; submitted_at > due_at_snapshot ise geçtir, eşitlik geç değildir.",
+      "Teslimdeki son tarih saklanır; sonraki tarih değişikliği geçmişin geçlik bilgisini değiştirmez."
+    ],
+    "tests": [
+      "TC-13",
+      "DB-23"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "FR-14",
+    "type": "Story",
+    "parent": "E-01",
+    "summary": "FR-14 | Öğrencinin grup bazında erişimi",
+    "description": "Öğrenci olarak yalnız kendi grubuma ait proje, görev, görüşme ve teslim kayıtlarına erişmek istiyorum.\nKaynak: ödev. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "Listeleme, ayrıntı, güncelleme ve indirme yolları kimliği doğrulanmış kullanıcının grubuna göre filtrelenir.",
+      "Başka grubun kayıt kimliğiyle erişim 404 döndürür ve veri sızdırmaz.",
+      "Başka grubun görevine teslim oluşturmak veritabanında da reddedilir."
+    ],
+    "tests": [
+      "TC-14",
+      "DB-24",
+      "DB-25"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "FR-15",
+    "type": "Story",
+    "parent": "E-01",
+    "summary": "FR-15 | Danışmanın sorumluluk sınırı",
+    "description": "Danışman olarak yalnız sorumluluğumdaki grupları yönetmek istiyorum.\nKaynak: ödev. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "Başka danışmanın grubuna görev ve teslim kararı oluşturulamaz.",
+      "Sorumlu olunmayan grubun ayrıntısı ve dosyası da görüntülenmez (V-08).",
+      "API kullanıcı kimliğini istek gövdesinden değil doğrulanmış oturumdan alır."
+    ],
+    "tests": [
+      "TC-15",
+      "DB-14",
+      "DB-19",
+      "DB-25"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "NFR-01",
+    "type": "Story",
+    "parent": "E-06",
+    "summary": "NFR-01 | Güvenlik hedefleri",
+    "description": "Kullanıcı olarak hesap ve dosyalarımın güvenli korunmasını istiyorum.\nKaynak: tasarım-varsayımı. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "Üretimde HTTPS; parola Argon2id; oturum HttpOnly, Secure ve SameSite cookie ile yönetilir.",
+      "Yetkisiz oturum 401; grup dışı kaynak 404; SQL parametreli sorgularla çalışır.",
+      "Giriş endpointi aynı IP için 15 dakikada 10 başarısız denemeden sonra 429 döndürür."
+    ],
+    "tests": [
+      "TC-16"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "NFR-02",
+    "type": "Story",
+    "parent": "E-06",
+    "summary": "NFR-02 | Veri bütünlüğü ve eşzamanlılık",
+    "description": "Kullanıcı olarak eşzamanlı işlemlerde grup, saat ve sürüm kurallarının korunmasını istiyorum.\nKaynak: tasarım-varsayımı. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "İki kişi sınırı ve tek aktif görüşme kuralı eşzamanlı yazmalarda korunur.",
+      "Teslim ve dosyalar atomik kaydedilir; dosyasız teslim veya başarısız işlemden kalan kısmi kayıt bulunmaz.",
+      "Migration tekrarı veri kaybetmez; uygulanmış migration değişirse komut hata verir."
+    ],
+    "tests": [
+      "TC-17",
+      "DB-04",
+      "DB-12",
+      "DB-17",
+      "DB-26"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "NFR-03",
+    "type": "Story",
+    "parent": "E-06",
+    "summary": "NFR-03 | Performans hedefi",
+    "description": "Kullanıcı olarak temel listelerin makul sürede açılmasını istiyorum.\nKaynak: tasarım-varsayımı. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "Önerilen referans ortam: 2 CPU/4 GB RAM, PostgreSQL 16, 100 eşzamanlı kullanıcı ve 10000 görev.",
+      "Dosya aktarımı hariç listeleme isteklerinde p95 < 2 saniye, hata oranı < %1 olmalıdır.",
+      "Hedef paydaş onayı bekler; yük testi henüz yürütülmedi."
+    ],
+    "tests": [
+      "TC-18"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "NFR-04",
+    "type": "Story",
+    "parent": "E-06",
+    "summary": "NFR-04 | Kullanılabilirlik ve erişilebilirlik",
+    "description": "Kullanıcı olarak işlemleri anlaşılır ve klavyeyle erişilebilir arayüzde tamamlamak istiyorum.\nKaynak: tasarım-varsayımı. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "Türkçe alan etiketleri, görünür klavye odağı ve alana bağlı hata mesajları bulunur.",
+      "360px ve 1280px genişliklerde temel akışlarda yatay taşma oluşmaz.",
+      "Temsilci iki öğrenci ve bir danışman temel üç akışı yönlendirme olmadan tamamlar."
+    ],
+    "tests": [
+      "TC-19"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "NFR-05",
+    "type": "Story",
+    "parent": "E-06",
+    "summary": "NFR-05 | Yedekleme ve geri yükleme",
+    "description": "Proje ekibi olarak veri kaybında sistemi geri yükleyebilmek istiyoruz.\nKaynak: tasarım-varsayımı. Tasarım varsayımları paydaş onayı bekler.",
+    "acceptance": [
+      "Önerilen hedef: günlük DB ve dosya yedeği, RPO <= 24 saat, RTO <= 2 saat.",
+      "Yedek farklı konuma alınır; DB ve dosya sayıları/özetleri örnek geri yüklemede eşleşir.",
+      "Bu hedefler ve saklama süresi paydaş onayı bekler; işletim otomasyonu henüz kurulmadı."
+    ],
+    "tests": [
+      "TC-20"
+    ],
+    "sprint": ""
+  },
+  {
+    "id": "Q-01",
+    "type": "Task",
+    "parent": "E-08",
+    "summary": "Q-01 | Grup üyeliği ve ikinci üye katılımını netleştir",
+    "description": "Öğrenci birden fazla grupta olabilir mi? İkinci üye daveti nasıl kabul eder? Üye ayrılması ne zamana kadar serbest?\nÖneri (onaylanmadı): V-01: Tek grup; ikinci üye açıkça kabul eder. Üye transferi ve gruptan ayrılma MVP dışında.",
+    "acceptance": [
+      "Paydaş görüşü, karar tarihi ve gerekçesi kaydedilir; etkilenen gereksinim ve testler güncellenir."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
+    "id": "Q-02",
+    "type": "Task",
+    "parent": "E-08",
+    "summary": "Q-02 | Danışman eşleştirme yetkisini netleştir",
+    "description": "Gruba danışmanı kim atar ve danışman değişebilir mi?\nÖneri (onaylanmadı): V-02: Bir grup/bir proje/bir danışman. İlk eşleştirme danışmanın kabulüyle API tarafından yapılır; değişiklik MVP dışında. Veritabanı eşleşmeyi saklar, onay arayüzü henüz yok.",
+    "acceptance": [
+      "Paydaş görüşü, karar tarihi ve gerekçesi kaydedilir; etkilenen gereksinim ve testler güncellenir."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
+    "id": "Q-03",
+    "type": "Task",
+    "parent": "E-08",
+    "summary": "Q-03 | Görüşme onayı ve iptal politikasını netleştir",
+    "description": "Talep otomatik mi onaylanır? İptal için zaman sınırı var mı?\nÖneri (onaylanmadı): V-03: Danışman onayı gerekir; gelecekteki saatler talep edilir. İptal kaydı korunur. İptal zaman sınırı için paydaş kararı beklenir.",
+    "acceptance": [
+      "Paydaş görüşü, karar tarihi ve gerekçesi kaydedilir; etkilenen gereksinim ve testler güncellenir."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
+    "id": "Q-04",
+    "type": "Task",
+    "parent": "E-08",
+    "summary": "Q-04 | Geç teslim ve son tarih değişikliğini netleştir",
+    "description": "Geç teslim engellenecek mi, ceza uygulanacak mı? Düzeltme için ayrı tarih atanacak mı?\nÖneri (onaylanmadı): V-04: Geç teslim kabul edilir, yalnız işaretlenir. Teslim anındaki tarih korunur; otomatik not/ceza yok.",
+    "acceptance": [
+      "Paydaş görüşü, karar tarihi ve gerekçesi kaydedilir; etkilenen gereksinim ve testler güncellenir."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
+    "id": "Q-05",
+    "type": "Task",
+    "parent": "E-08",
+    "summary": "Q-05 | Onaylı teslim ve sürüm kilidini netleştir",
+    "description": "Onaylı teslim değiştirilebilir mi; karar geri alınabilir mi?\nÖneri (onaylanmadı): V-05: Kayıtlar değişmez; yeni sürüm yalnız düzeltme isteğinden sonra açılır. Onay geri alma MVP dışında.",
+    "acceptance": [
+      "Paydaş görüşü, karar tarihi ve gerekçesi kaydedilir; etkilenen gereksinim ve testler güncellenir."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
+    "id": "Q-06",
+    "type": "Task",
+    "parent": "E-08",
+    "summary": "Q-06 | Dosya biçimlerini ve sınırlarını netleştir",
+    "description": "Hangi dosya türleri, toplam boyut ve dosya sayısı bekleniyor?\nÖneri (onaylanmadı): V-06: Teslim başına 1–5 PDF/ZIP/DOCX; dosya başına en fazla 20 MiB; içerik doğrulaması API'de.",
+    "acceptance": [
+      "Paydaş görüşü, karar tarihi ve gerekçesi kaydedilir; etkilenen gereksinim ve testler güncellenir."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
+    "id": "Q-07",
+    "type": "Task",
+    "parent": "E-08",
+    "summary": "Q-07 | Geri bildirim ve görev durumlarını netleştir",
+    "description": "Düzeltme ve onayda gerekçe zorunlu mu; durumu kim günceller?\nÖneri (onaylanmadı): V-07: Her kararda geri bildirim zorunlu; son sürümün kararı görev durumunu belirler.",
+    "acceptance": [
+      "Paydaş görüşü, karar tarihi ve gerekçesi kaydedilir; etkilenen gereksinim ve testler güncellenir."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
+    "id": "Q-08",
+    "type": "Task",
+    "parent": "E-08",
+    "summary": "Q-08 | Hesap, görünürlük ve kabul hedeflerini netleştir",
+    "description": "Hesaplar nasıl açılır? Danışman diğer grupları görebilir mi? Kabulü kim yapacak?\nÖneri (onaylanmadı): V-08: Hesap rolleri güvenilir sunucuda atanır, danışman yalnız kendi gruplarını görür. UAT temsilcileri ve sayısal kalite hedefleri onay bekler.",
+    "acceptance": [
+      "Paydaş görüşü, karar tarihi ve gerekçesi kaydedilir; etkilenen gereksinim ve testler güncellenir."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
+    "id": "S4-01",
+    "type": "Task",
+    "parent": "E-07",
+    "summary": "S4-01 | TypeScript 7 ve Bun web proje temelini oluştur",
+    "description": "Sprint 4 teslimi. Kanıt: package.json, bun.lock, tsconfig.json",
+    "acceptance": [
+      "TypeScript tam sürümü 7.0.2 ve Bun 1.4.4 kilitlenir.",
+      "bun install --frozen-lockfile ve bun run typecheck başarılıdır."
+    ],
+    "tests": [],
+    "sprint": "Sprint 4"
+  },
+  {
+    "id": "S4-02",
+    "type": "Task",
+    "parent": "E-07",
+    "summary": "S4-02 | PostgreSQL veritabanını ve ilişkisel şemayı oluştur",
+    "description": "Sprint 4 teslimi. Kanıt: database/migrations/001_initial.sql; bun run test:db",
+    "acceptance": [
+      "10 alan tablosu; PK, FK, CHECK, UNIQUE ve gerekli indeksler oluşturulur.",
+      "İki kişilik grup sınırı ve teslim geçmişi kısıtları gerçek DB'de doğrulanır."
+    ],
+    "tests": [],
+    "sprint": "Sprint 4"
+  },
+  {
+    "id": "S4-03",
+    "type": "Task",
+    "parent": "E-07",
+    "summary": "S4-03 | Drizzle modellerini ve Bun DB bağlantısını oluştur",
+    "description": "Sprint 4 teslimi. Kanıt: src/db/schema.ts, src/db/client.ts, scripts/check-db.ts",
+    "acceptance": [
+      "Tüm tablolar için TypeScript modelleri ve çıkarılan tipler tanımlıdır.",
+      "bun run db:check model sorgusuyla örnek projeleri okur."
+    ],
+    "tests": [],
+    "sprint": "Sprint 4"
+  },
+  {
+    "id": "S4-04",
+    "type": "Task",
+    "parent": "E-07",
+    "summary": "S4-04 | Migration ve örnek veri komutlarını hazırla",
+    "description": "Sprint 4 teslimi. Kanıt: scripts/migrate.ts, scripts/seed.ts",
+    "acceptance": [
+      "Migration ve seed ikinci kez çalıştırıldığında çoğaltma veya veri kaybı olmaz.",
+      "Örnek hesaplar gerçek kişi verisi veya kullanılabilir parola içermez."
+    ],
+    "tests": [],
+    "sprint": "Sprint 4"
+  },
+  {
+    "id": "S4-05",
+    "type": "Task",
+    "parent": "E-07",
+    "summary": "S4-05 | Veritabanı entegrasyon ve eşzamanlılık testlerini çalıştır",
+    "description": "Sprint 4 teslimi. Kanıt: tests/database; docs/testing.md",
+    "acceptance": [
+      "Testler _test adlı ayrı veritabanında çalışır.",
+      "Pozitif, negatif, sınır ve eşzamanlılık sonuçları kaydedilir."
+    ],
+    "tests": [],
+    "sprint": "Sprint 4"
+  },
+  {
+    "id": "S4-06",
+    "type": "Task",
+    "parent": "E-07",
+    "summary": "S4-06 | GitHub deposu ve CI doğrulamasını hazırla",
+    "description": "Sprint 4 teslimi. Kanıt: https://github.com/aerendem/se342-project; .github/workflows/ci.yml",
+    "acceptance": [
+      "Kod ve belgeler GitHub deposunda sürümlenir.",
+      "Push/PR sonrasında TypeScript ve PostgreSQL testlerini çalıştıran GitHub Actions işi bulunur."
+    ],
+    "tests": [],
+    "sprint": "Sprint 4"
+  },
+  {
+    "id": "S4-07",
+    "type": "Task",
+    "parent": "E-07",
+    "summary": "S4-07 | JIRA–GitHub geliştirme bağlantısını kur",
+    "description": "Sprint 4 teslimi. Kanıt: JIRA development panel ve GitHub bağlantı kaydı; entegrasyon doğrulanmadan Done yapılmaz",
+    "acceptance": [
+      "JIRA projesinde GitHub depo bağlantısı bulunur.",
+      "GitHub for Atlassian yetkilendirmesi yapılır ve iş anahtarlı branch/commit/PR JIRA'da doğrulanır."
+    ],
+    "tests": [],
+    "sprint": "Sprint 4"
+  },
+  {
+    "id": "S4-08",
+    "type": "Task",
+    "parent": "E-07",
+    "summary": "S4-08 | UML, gereksinim ve test izlenebilirlik belgelerini sürümle",
+    "description": "Sprint 4 teslimi. Kanıt: docs/requirements.md, docs/design.md, docs/testing.md, planning/traceability.csv",
+    "acceptance": [
+      "Amaç, kapsam, roller, işlevsel/işlevsel olmayan gereksinimler ve açık sorular belgelenir.",
+      "Kullanım senaryosu, sınıf/veri modeli, durum ve sıralama diyagramları bulunur.",
+      "Her gereksinim en az bir kabul kriterine ve test kimliğine bağlıdır."
+    ],
+    "tests": [],
+    "sprint": "Sprint 4"
+  },
+  {
+    "id": "AN-01",
+    "type": "Task",
+    "parent": "E-08",
+    "summary": "Amaç, kapsam, roller ve LLM kullanım kaydı",
+    "description": "Ödevin problemi: görüşme, görev, teslim ve geri bildirimlerin farklı kanallarda dağılması. Amaç: bu kayıtları tek ortamda izlemek. Roller: öğrenci ve danışman. Kapsam: grup/proje, danışman eşleştirmesi, görüşmeler, görevler, sürümlü teslimler ve yetkilendirme. Kapsam dışı: notlandırma, görüntülü görüşme, üniversite SSO/OBS, ödeme, yönetici arayüzü. LLM: Codex gereksinim, şema, kod ve test taslağı üretti; varsayımlar kesin kuraldan ayrıldı, PostgreSQL testleriyle kod doğrulandı; paydaş kabulü yapılmadı. Ayrıntı: docs/requirements.md.",
+    "acceptance": [
+      "Amaç, kapsam, roller, iş kuralları ve açık sorular JIRA üzerinde erişilebilir.",
+      "Öğretim üyesi projeyi görüntüleme yetkisiyle davet edilir."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
+    "id": "QA-01",
+    "type": "Task",
+    "parent": "E-06",
+    "summary": "Test tasarımı, hata yönetimi ve kullanıcı kabul planı",
+    "description": "docs/testing.md ve planning/traceability.csv üzerinden gereksinim–test ilişkilerini takip et. Hata kaydı: sürüm/ortam, ön koşul, yeniden üretme adımları, beklenen/gerçek sonuç, önem, kanıt ve yeniden test. UAT: grup oluşturma → görüşme → görev → teslim → düzeltme → yeni sürüm → onay. Birim, entegrasyon, sistem ve kabul testlerini her story ile birlikte planla.",
+    "acceptance": [
+      "Her gereksinim testle eşleştirilir; çalıştırılmayan testler taslak olarak işaretlenir.",
+      "UAT ve yük testi yapılmadan karşılandı olarak raporlanmaz."
+    ],
+    "tests": [
+      "TC-01",
+      "TC-02",
+      "DB-01",
+      "DB-02",
+      "DB-03",
+      "DB-04",
+      "TC-03",
+      "DB-05",
+      "TC-04",
+      "DB-06",
+      "DB-07",
+      "TC-05",
+      "DB-08",
+      "DB-09",
+      "TC-06",
+      "DB-10",
+      "DB-11",
+      "DB-12",
+      "TC-07",
+      "DB-13",
+      "TC-08",
+      "DB-14",
+      "DB-15",
+      "TC-09",
+      "DB-16",
+      "TC-10",
+      "DB-17",
+      "DB-18",
+      "TC-11",
+      "DB-19",
+      "DB-20",
+      "TC-12",
+      "DB-21",
+      "DB-22",
+      "TC-13",
+      "DB-23",
+      "TC-14",
+      "DB-24",
+      "DB-25",
+      "TC-15",
+      "DB-14",
+      "DB-19",
+      "DB-25",
+      "TC-16",
+      "TC-17",
+      "DB-04",
+      "DB-12",
+      "DB-17",
+      "DB-26",
+      "TC-18",
+      "TC-19",
+      "TC-20"
+    ],
+    "sprint": ""
+  }
+]

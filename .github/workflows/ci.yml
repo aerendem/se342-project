@@ -1,0 +1,33 @@
+name: Verify
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: proje
+          POSTGRES_PASSWORD: ci-${{ github.run_id }}
+          POSTGRES_DB: proje_takip_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U proje -d proje_takip_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://proje:ci-${{ github.run_id }}@127.0.0.1:5432/proje_takip_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test tests/unit
+      - run: bun run test:db
+      - run: bun run jira:export && git diff --exit-code -- planning/

@@ -1,0 +1,69 @@
+# JIRA, Sprint 4 ve GitHub çalışma akışı
+
+## Oluşturulan proje
+
+- Site: [aed-proje.atlassian.net](https://aed-proje.atlassian.net)
+- Proje: **Öğrenci–Danışman Proje Takip Sistemi**, anahtar **ODPT**
+- [Backlog / Scrum board 2](https://aed-proje.atlassian.net/jira/software/c/projects/ODPT/boards/2/backlog)
+- Sprint: **Sprint 4**, kimlik **4**
+- Depo: [aerendem/se342-project](https://github.com/aerendem/se342-project)
+
+Sitede daha önce bulunan `SCRUM` örnek projesinin kayıtları değiştirilmedi. ODPT ayrı oluşturuldu. GitHub deposu çalışma alanına önceden bağlıydı; bu depoya proje içeriği ve CI ekleniyor.
+
+JIRA'da 46 kayıt oluşturuldu: 8 epic, 20 story (15 FR + 5 NFR), 8 paydaş karar görevi, 8 Sprint 4 işi ve 2 analiz/test planı kaydı. Her story açıklaması kullanıcı ihtiyacını, kabul kriterlerini ve test kimliklerini içerir. Kaynaklar `planning/catalog.ts`, üretilen JSON/CSV ve [gerçek JIRA anahtarları](../planning/jira-links.json) dosyasıdır.
+
+## Epic ve backlog düzeni
+
+| Epic | JIRA |
+| --- | --- |
+| Kimlik ve yetkilendirme | [ODPT-1](https://aed-proje.atlassian.net/browse/ODPT-1) |
+| Grup ve proje yönetimi | [ODPT-2](https://aed-proje.atlassian.net/browse/ODPT-2) |
+| Görüşme planlama | [ODPT-3](https://aed-proje.atlassian.net/browse/ODPT-3) |
+| Görev takibi | [ODPT-4](https://aed-proje.atlassian.net/browse/ODPT-4) |
+| Teslim ve geri bildirim | [ODPT-5](https://aed-proje.atlassian.net/browse/ODPT-5) |
+| Kalite ve kullanıcı kabulü | [ODPT-6](https://aed-proje.atlassian.net/browse/ODPT-6) |
+| Sprint 4: proje/veritabanı temeli | [ODPT-7](https://aed-proje.atlassian.net/browse/ODPT-7) |
+| Gereksinim analizi ve paydaş kararları | [ODPT-8](https://aed-proje.atlassian.net/browse/ODPT-8) |
+
+Gereksinim story'leri Backlog'da tutulur. Analiz belgesinin yazılmış olması, ilgili uygulama story'sinin tamamlandığı anlamına gelmez. Q-01–08 kayıtları paydaş onayı bekler; sayısal NFR hedefleri ölçülmüş kabul sonucu değildir.
+
+## Sprint 4
+
+Amaç: projenin yaratılması, PostgreSQL bağlantısı, en az modellerin hazırlanması ve GitHub entegrasyonu. Bu sprint için ekran görüntüsündeki geçmiş teslim tarihleri çalışma tarihi olarak yeniden yazılmadı; gerçek çalışma tarihi kullanılır.
+
+| Yerel kimlik | İş | JIRA | Kanıt |
+| --- | --- | --- | --- |
+| S4-01 | TypeScript 7 / Bun proje temeli | [ODPT-37](https://aed-proje.atlassian.net/browse/ODPT-37) | package.json, bun.lock, typecheck |
+| S4-02 | PostgreSQL şeması | [ODPT-38](https://aed-proje.atlassian.net/browse/ODPT-38) | database/migrations |
+| S4-03 | Drizzle modelleri ve DB bağlantısı | [ODPT-39](https://aed-proje.atlassian.net/browse/ODPT-39) | src/db, db:check |
+| S4-04 | Migration ve seed | [ODPT-40](https://aed-proje.atlassian.net/browse/ODPT-40) | Tekrarlanabilir komutlar |
+| S4-05 | DB ve eşzamanlılık testleri | [ODPT-41](https://aed-proje.atlassian.net/browse/ODPT-41) | tests/database, test çıktısı |
+| S4-06 | GitHub deposu ve CI | [ODPT-42](https://aed-proje.atlassian.net/browse/ODPT-42) | Depo, PR/commit ve GitHub Actions |
+| S4-07 | JIRA–GitHub geliştirme bağlantısı | [ODPT-43](https://aed-proje.atlassian.net/browse/ODPT-43) | Repo bağlantısı + GitHub uygulaması + development panel doğrulaması |
+| S4-08 | UML ve analiz/test belgeleri | [ODPT-44](https://aed-proje.atlassian.net/browse/ODPT-44) | docs, planning/traceability.csv |
+
+S4-07 için yalnız bir GitHub URL'sinin JIRA'ya eklenmesi, otomatik development panel entegrasyonu olarak sayılmaz. Yetkilendirme ve senkronizasyon doğrulanana kadar bu iş açık kalmalıdır.
+
+## Öğretim üyesi erişimi
+
+`emreolca@maltepe.edu.tr` adresi için JIRA kullanıcı/davet işlemi 18 Kasım 2026 tarihinde başarıyla döndü. E-posta teslimi veya davetin kullanıcı tarafından kabul edilmesi gözlemlenmedi.
+
+Yalnız ODPT projesine özel izin şeması oluşturuldu. Öğretim üyesine `BROWSE_PROJECTS`, `VIEW_DEV_TOOLS` ve `VIEW_READONLY_WORKFLOW` verildi. JIRA izin kontrolü, projeyi ve geliştirme bilgisini görüntüleyebildiğini; `CREATE_ISSUES`, `EDIT_ISSUES`, `DELETE_ISSUES` ve `ADMINISTER_PROJECTS` izinlerinin bulunmadığını doğruladı. Değerlendirme için ürün içinde yönetici yetkisi verilmedi.
+
+## Güncelleme ve izlenebilirlik
+
+1. Story'deki kabul kriterini ve test kimliğini güncelleyin.
+2. Ana kaynağı `planning/catalog.ts` üzerinde güncelleyin; `bun run jira:export` çalıştırın.
+3. Gerçek JIRA kaydını aynı içerikle güncelleyin; karar gerekçesini yorum veya açıklamada koruyun.
+4. Hata varsa Bug açıp FR/TC/story ile ilişkilendirin; düzeltme ve yeniden test kanıtını ekleyin.
+5. GitHub commit/PR başlığında gerçek anahtar kullanın: örneğin `ODPT-39: veritabanı modelleri ve bağlantısı`.
+
+Mevcut çalışma alanı dalı kullanıcının talimatı gereği yeniden adlandırılmadı. Yeni bir dal açıldığında `ODPT-39-db-models` gibi anahtar içeren ad kullanılabilir.
+
+Kabul kriteri yazılmış ve anlaşılır olmalı, bağımlılıklar bilinmeli, açık varsayım varsa belirtilmeli: bu Ready koşuludur. Kod gözden geçirilmeli, ilgili testler geçmeli, izlenebilirlik ve kanıt eklenmeli: bu Done koşuludur. Ürün story'leri ve UAT, yalnız altyapı testleri geçti diye Done yapılmaz.
+
+## CSV yedeği
+
+`planning/jira-import.csv` UTF-8 BOM, tırnaklı çok satırlı açıklamalar, içe aktarım kimliği ve Parent sütunu içerir. Gerçek JIRA kayıtları zaten oluşturulduğundan bu dosyayı ODPT'ye yeniden yüklemek mükerrer kayıt oluşturur.
+
+Başka bir boş projeye taşırken [Atlassian CSV rehberindeki](https://support.atlassian.com/jira-cloud-administration/docs/import-data-from-a-csv-file/) alan eşleştirmesini kullanın: Work item ID, Work type, Summary, Description, Parent, Labels. Ebeveyn satırları çocuklardan önce gelir. Sprint ve GitHub uygulama bağlantısı CSV tarafından otomatik kurulmaz; JIRA'da ayrıca yapılandırılır.

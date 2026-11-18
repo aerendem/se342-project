@@ -1,0 +1,23 @@
+{
+  "name": "ogrenci-danisman-proje-takip",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.4",
+  "engines": { "bun": ">=1.4.4" },
+  "scripts": {
+    "dev": "bun --watch src/server.ts",
+    "start": "bun src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "db:local": "bun scripts/local-db.ts start",
+    "db:stop": "bun scripts/local-db.ts stop",
+    "db:migrate": "bun scripts/migrate.ts",
+    "db:seed": "bun scripts/seed.ts",
+    "db:check": "bun scripts/check-db.ts",
+    "test": "bun test tests/unit",
+    "test:db": "bun test tests/database",
+    "jira:export": "bun scripts/export-jira.ts"
+  },
+  "dependencies": { "drizzle-orm": "0.45.4" },
+  "devDependencies": { "@types/bun": "1.4.4", "typescript": "7.0.2" }
+}
