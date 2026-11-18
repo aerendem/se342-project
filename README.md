@@ -28,6 +28,14 @@ bun run dev
 
 `db:local`, bu çalışma alanında `.context/postgres` altında ayrı bir küme ve `proje_takip` / `proje_takip_test` veritabanlarını oluşturur. Başka PostgreSQL kurulumunu değiştirmez. TCP kapalıdır; yalnız sahibi tarafından erişilebilen Unix soketi kullanılır. Tekrar çalıştırmak mevcut verileri korur. Durdurmak için `bun run db:stop` kullanın.
 
+macOS'taki bu kurulumda `psql` ile tabloları incelemek için:
+
+```sh
+/opt/homebrew/opt/postgresql@16/bin/psql -h "$PWD/.context/pg" -p 55432 -d proje_takip
+```
+
+`psql` içinde `\dt` tabloları, `\d tasks` görev modelini gösterir; `SELECT id, title, status FROM task_progress;` görev durumlarını listeler. Çıkış komutu `\q` şeklindedir. Başka kurulumlarda `psql` çalıştırılabilir dosyasının yolunu kendi PostgreSQL dizininize göre değiştirin.
+
 ### Harici PostgreSQL veya Docker
 
 `.env.example` dosyasını `.env` olarak kopyalayıp gerçek bağlantı bilginizi yerel dosyada tanımlayın. Docker kullanacaksanız ayrıca `POSTGRES_PASSWORD` verin:

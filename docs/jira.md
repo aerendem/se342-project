@@ -44,6 +44,8 @@ Amaç: projenin yaratılması, PostgreSQL bağlantısı, en az modellerin hazır
 
 S4-07 için yalnız bir GitHub URL'sinin JIRA'ya eklenmesi, otomatik development panel entegrasyonu olarak sayılmaz. Yetkilendirme ve senkronizasyon doğrulanana kadar bu iş açık kalmalıdır.
 
+18 Kasım 2026 durum kaydı: Sprint 4, 18–25 Kasım tarihleriyle aktif başlatıldı. S4-01–06 ve S4-08 kanıtlarıyla Done yapıldı. [PR #1](https://github.com/aerendem/se342-project/pull/1) ve [başarılı GitHub Actions çalışması](https://github.com/aerendem/se342-project/actions/runs/44343797134) JIRA işleriyle ilişkilendirildi. GitHub for Atlassian uygulaması kuruldu; otomatik repo bağlantısı için tarayıcıdaki GitHub hesabı girişi bekleniyor. S4-07 bu doğrulama tamamlanana kadar açık tutuluyor.
+
 ## Öğretim üyesi erişimi
 
 `emreolca@maltepe.edu.tr` adresi için JIRA kullanıcı/davet işlemi 18 Kasım 2026 tarihinde başarıyla döndü. E-posta teslimi veya davetin kullanıcı tarafından kabul edilmesi gözlemlenmedi.
