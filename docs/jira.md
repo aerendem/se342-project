@@ -8,7 +8,7 @@
 - Sprint: **Sprint 4**, kimlik **4**
 - Depo: [aerendem/se342-project](https://github.com/aerendem/se342-project)
 
-Sitede daha önce bulunan `SCRUM` örnek projesinin kayıtları değiştirilmedi. ODPT ayrı oluşturuldu. GitHub deposu çalışma alanına önceden bağlıydı; bu depoya proje içeriği ve CI ekleniyor.
+Sitede daha önce bulunan `SCRUM` örnek projesinin kayıtları değiştirilmedi. ODPT ayrı oluşturuldu. GitHub deposu çalışma alanına önceden bağlıydı; bu depoya proje içeriği ve CI eklendi.
 
 JIRA'da 46 kayıt oluşturuldu: 8 epic, 20 story (15 FR + 5 NFR), 8 paydaş karar görevi, 8 Sprint 4 işi ve 2 analiz/test planı kaydı. Her story açıklaması kullanıcı ihtiyacını, kabul kriterlerini ve test kimliklerini içerir. Kaynaklar `planning/catalog.ts`, üretilen JSON/CSV ve [gerçek JIRA anahtarları](../planning/jira-links.json) dosyasıdır.
 
@@ -44,7 +44,9 @@ Amaç: projenin yaratılması, PostgreSQL bağlantısı, en az modellerin hazır
 
 S4-07 için yalnız bir GitHub URL'sinin JIRA'ya eklenmesi, otomatik development panel entegrasyonu olarak sayılmaz. Yetkilendirme ve senkronizasyon doğrulanana kadar bu iş açık kalmalıdır.
 
-18 Kasım 2026 durum kaydı: Sprint 4, 18–25 Kasım tarihleriyle aktif başlatıldı. S4-01–06 ve S4-08 kanıtlarıyla Done yapıldı. [PR #1](https://github.com/aerendem/se342-project/pull/1) ve [başarılı GitHub Actions çalışması](https://github.com/aerendem/se342-project/actions/runs/44343797134) JIRA işleriyle ilişkilendirildi. GitHub for Atlassian uygulaması kuruldu; otomatik repo bağlantısı için tarayıcıdaki GitHub hesabı girişi bekleniyor. S4-07 bu doğrulama tamamlanana kadar açık tutuluyor.
+18 Kasım 2026 durum kaydı: Sprint 4, 18–25 Kasım tarihleriyle aktif başlatıldı. S4-01–06 ve S4-08 kanıtlarıyla Done yapıldı. [PR #1](https://github.com/aerendem/se342-project/pull/1) ve [başarılı GitHub Actions çalışması](https://github.com/aerendem/se342-project/actions/runs/44343797134) JIRA işleriyle ilişkilendirildi. GitHub for Atlassian uygulaması kuruldu; otomatik repo bağlantısı için GitHub hesabı girişi bekleniyordu. S4-07 doğrulama tamamlanana kadar açık tutuldu.
+
+2 Aralık 2026 doğrulaması: Kullanıcı GitHub hesap bağlantısını tamamladı. PR #1 başlığına `ODPT-43` anahtarı eklendiğinde PR, JIRA development panelinde otomatik eşleşti. Sağlayıcı **GitHub for Atlassian**, depo **aerendem/se342-project** olarak doğrulandı. ODPT-37 kaydında PR, depo, dal ve commit bilgileri de görüntülendi. Kanıt ODPT-43 yorumuna eklendi ve **S4-07 / ODPT-43 Done** yapıldı. Sprint 4'ün sekiz altyapı işi tamamlandı; sprintin kapanış durumu bu işlemde değiştirilmedi.
 
 ## Öğretim üyesi erişimi
 
