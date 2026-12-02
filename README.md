@@ -1,15 +1,16 @@
 # Öğrenci–Danışman Görüşme ve Proje Takip Sistemi
 
-SE342 projesinin gereksinim, tasarım ve **Sprint 4: proje/veritabanı temeli** teslimi.
+SE342 projesinin **Sprint 1: gereksinim analizi** ve **Sprint 4: proje/veritabanı temeli** teslimleri. Sprint 2 ve 3'ün ayrıntılı öğretim üyesi yönergeleri kullanıcıdan bekleniyor; mevcut tasarım ve DB çıktıları bu aşamalar için kaynak olarak hazır.
 
 **Teknoloji:** TypeScript **7.0.2**, Bun **1.4.4**, PostgreSQL **16**, Drizzle ORM **0.45.4**. Platform web olarak seçildi. Bun HTTP sunucusu ve gerçek DB bağlantısı hazır; öğrenci/danışman arayüzleri ve işlevsel API uçları sonraki geliştirme işidir.
 
 - [JIRA Backlog](https://aed-proje.atlassian.net/jira/software/c/projects/ODPT/boards/2/backlog)
 - [GitHub deposu](https://github.com/aerendem/se342-project)
 - [Gereksinim analizi ve iş kuralları](docs/requirements.md)
+- [Sprint 1 teslim kontrolü ve JIRA eşleştirmesi](docs/sprints/sprint-1.md)
 - [Mimari, UML ve veri sözlüğü](docs/design.md)
 - [Test taslağı ve doğrulama sonuçları](docs/testing.md)
-- [JIRA, Sprint 4 ve GitHub çalışma akışı](docs/jira.md)
+- [JIRA, sprintler ve GitHub çalışma akışı](docs/jira.md)
 
 ## Yerel başlangıç
 
@@ -68,7 +69,7 @@ src/server.ts           DB bağlantısını doğrulayan /health endpointi
 database/migrations/    Sürümlü PostgreSQL şeması, kısıtlar ve tetikleyiciler
 scripts/                Yerel DB, migration, seed, bağlantı ve JIRA dışa aktarımı
 tests/                  İzlenebilirlik ve gerçek PostgreSQL entegrasyon testleri
-planning/catalog.ts     Gereksinim/story, epic, karar ve Sprint 4 ana kaynağı
+planning/catalog.ts     Gereksinim/story, epic, karar, Sprint 1 ve 4 ana kaynağı
 planning/backlog.json    Üretilen JIRA kayıt taslağı
 planning/jira-links.json Gerçek JIRA anahtarları
 planning/jira-import.csv Hiyerarşik CSV yedeği; mevcut kayıtları tekrar içe aktarmayın

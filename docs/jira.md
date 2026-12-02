@@ -1,16 +1,17 @@
-# JIRA, Sprint 4 ve GitHub çalışma akışı
+# JIRA, sprintler ve GitHub çalışma akışı
 
 ## Oluşturulan proje
 
 - Site: [aed-proje.atlassian.net](https://aed-proje.atlassian.net)
 - Proje: **Öğrenci–Danışman Proje Takip Sistemi**, anahtar **ODPT**
 - [Backlog / Scrum board 2](https://aed-proje.atlassian.net/jira/software/c/projects/ODPT/boards/2/backlog)
-- Sprint: **Sprint 4**, kimlik **4**
+- Sprint 1: kimlik **3**, gereksinim analizi teslimleri
+- Sprint 4: kimlik **4**, proje/veritabanı temeli
 - Depo: [aerendem/se342-project](https://github.com/aerendem/se342-project)
 
 Sitede daha önce bulunan `SCRUM` örnek projesinin kayıtları değiştirilmedi. ODPT ayrı oluşturuldu. GitHub deposu çalışma alanına önceden bağlıydı; bu depoya proje içeriği ve CI eklendi.
 
-JIRA'da 46 kayıt oluşturuldu: 8 epic, 20 story (15 FR + 5 NFR), 8 paydaş karar görevi, 8 Sprint 4 işi ve 2 analiz/test planı kaydı. Her story açıklaması kullanıcı ihtiyacını, kabul kriterlerini ve test kimliklerini içerir. Kaynaklar `planning/catalog.ts`, üretilen JSON/CSV ve [gerçek JIRA anahtarları](../planning/jira-links.json) dosyasıdır.
+JIRA'daki ilk 46 kayda Sprint 1 için dört inceleme görevi eklendi; toplam 50 kayıt vardır: 8 epic, 20 story (15 FR + 5 NFR), 8 paydaş karar görevi, 4 Sprint 1 inceleme işi, 8 Sprint 4 işi ve 2 analiz/test planı kaydı. Mevcut AN-01 analiz kaydı Sprint 1'e bağlandı. Her story açıklaması kullanıcı ihtiyacını, kabul kriterlerini ve test kimliklerini içerir. Kaynaklar `planning/catalog.ts`, üretilen JSON/CSV ve [gerçek JIRA anahtarları](../planning/jira-links.json) dosyasıdır.
 
 ## Epic ve backlog düzeni
 
@@ -26,6 +27,24 @@ JIRA'da 46 kayıt oluşturuldu: 8 epic, 20 story (15 FR + 5 NFR), 8 paydaş kara
 | Gereksinim analizi ve paydaş kararları | [ODPT-8](https://aed-proje.atlassian.net/browse/ODPT-8) |
 
 Gereksinim story'leri Backlog'da tutulur. Analiz belgesinin yazılmış olması, ilgili uygulama story'sinin tamamlandığı anlamına gelmez. Q-01–08 kayıtları paydaş onayı bekler; sayısal NFR hedefleri ölçülmüş kabul sonucu değildir.
+
+## Sprint 1
+
+Kaynak: Kullanıcının paylaştığı tam **“JIRA'da Proje Yaratımı ve Gereksinim Analizi Girişi”** yönergesi. [Sprint 1 kontrol belgesi](sprints/sprint-1.md) her beklentiyi mevcut çıktı ve JIRA kaydıyla eşleştirir.
+
+| İş | JIRA | Sonuç |
+| --- | --- | --- |
+| Amaç, kapsam, roller ve LLM kullanım kaydı | [AN-01 / ODPT-45](https://aed-proje.atlassian.net/browse/ODPT-45) | Mevcut analiz belgesi kullanıldı; Done |
+| İşlevsel gereksinim incelemesi | [S1-01 / ODPT-47](https://aed-proje.atlassian.net/browse/ODPT-47) | 15 FR, kabul kriterleri ve test bağlantıları doğrulandı; Done |
+| İşlevsel olmayan gereksinim incelemesi | [S1-02 / ODPT-48](https://aed-proje.atlassian.net/browse/ODPT-48) | 5 NFR, önerilen hedefler ve ölçüm yöntemleri doğrulandı; Done |
+| İş kuralları ve açık sorular | [S1-03 / ODPT-49](https://aed-proje.atlassian.net/browse/ODPT-49) | Kesin kurallar, varsayımlar ve Q-01–Q-08 ayrımı doğrulandı; Done |
+| Backlog, test izleri ve öğretim üyesi erişimi | [S1-04 / ODPT-50](https://aed-proje.atlassian.net/browse/ODPT-50) | Story/epic ilişkileri, test kimlikleri ve salt görüntüleme izinleri doğrulandı; Done |
+
+Beş analiz teslimi 2 Aralık 2026 tarihinde Sprint 1 altında doğrulandı. 20 ürün story'si ve 8 açık paydaş sorusu Backlog'da tutuldu. Bu görevler, ürün işlevlerinin geliştirildiği veya kullanıcı kabulünün yapıldığı anlamına gelmez.
+
+Sprint 1'in JIRA yaşam döngüsü `future` olarak korundu; geçmiş başlangıç/bitiş tarihleri yazılmadı ve aktif Sprint 4 bu düzenlemede kapatılmadı. Teslimlerin Done olması ile sprintin başlatılıp kapatılması ayrı durumlardır.
+
+Sprint 2 ve 3'ün ayrıntılı öğretim üyesi yönergelerini kullanıcı sağlayacaktır. Ekran görüntüsündeki UML ve veritabanı başlıkları için mevcut çıktılar hazırdır; bu iki sprintin kapsamı ve kayıtları yönergeler geldiğinde düzenlenecektir.
 
 ## Sprint 4
 

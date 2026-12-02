@@ -317,7 +317,44 @@ Kabul kriterleri:
 Testler: inceleme/kanıt
 Yerel kimlik: Q-08
 Planlanan sprint: Backlog","8","odpt-q-08"
-"37","Task","S4-01 | TypeScript 7 ve Bun web proje temelini oluştur","Sprint 4 teslimi. Kanıt: package.json, bun.lock, tsconfig.json
+"37","Task","S1-01 | İşlevsel gereksinimleri ve kabul kriterlerini gözden geçir","Sprint 1 analiz teslimi. Kanıt: docs/requirements.md; planning/catalog.ts; ODPT-9–ODPT-23
+
+Kabul kriterleri:
+1. FR-01–FR-15 kullanıcı rolü, ihtiyaç ve test edilebilir kabul kriterleriyle belgelenmiştir.
+2. Her işlevsel gereksinimin JIRA story'si ve en az bir TC test bağlantısı vardır.
+3. Gereksinimin analiz edilmesi, ürün işlevinin geliştirilmesi veya kullanıcı kabulünün yapılması olarak işaretlenmez.
+Testler: inceleme/kanıt
+Yerel kimlik: S1-01
+Planlanan sprint: Sprint 1","8","odpt-s1-01"
+"38","Task","S1-02 | İşlevsel olmayan gereksinimleri ve ölçüm yöntemlerini gözden geçir","Sprint 1 analiz teslimi. Kanıt: docs/requirements.md; docs/testing.md; ODPT-24–ODPT-28
+
+Kabul kriterleri:
+1. Güvenlik, bütünlük, performans, kullanılabilirlik/erişilebilirlik ve yedekleme gereksinimleri NFR-01–NFR-05 altında tanımlıdır.
+2. Her hedefin doğrulama yöntemi TC-16–TC-20 ile eşleştirilmiştir.
+3. Sayısal hedefler paydaş onayı bekleyen öneri olarak belirtilir; yapılmamış yük, güvenlik veya kabul testi başarılı gösterilmez.
+Testler: inceleme/kanıt
+Yerel kimlik: S1-02
+Planlanan sprint: Sprint 1","8","odpt-s1-02"
+"39","Task","S1-03 | İş kurallarını, varsayımları ve açık soruları kaydet","Sprint 1 analiz teslimi. Kanıt: docs/requirements.md; planning/catalog.ts; ODPT-29–ODPT-36
+
+Kabul kriterleri:
+1. Ödevde kesin verilen kurallar ile V-01–V-08 tasarım varsayımları birbirinden ayrılır.
+2. Q-01–Q-08 açık soruları ayrı JIRA kayıtlarında ilgili gereksinimlerle ilişkilidir.
+3. Paydaş yanıtı alınmamış karar kayıtları açık bırakılır; görüşme veya onay yapılmış gibi kayıt oluşturulmaz.
+Testler: inceleme/kanıt
+Yerel kimlik: S1-03
+Planlanan sprint: Sprint 1","8","odpt-s1-03"
+"40","Task","S1-04 | JIRA Backlog, test izlenebilirliği ve öğretim üyesi erişimini doğrula","Sprint 1 analiz teslimi. Kanıt: JIRA ODPT Backlog; planning/traceability.csv; docs/sprints/sprint-1.md; öğretim üyesi izin kontrolü
+
+Kabul kriterleri:
+1. 8 epic ve 20 gereksinim/story kayıtlıdır; story açıklamalarında kabul kriterleri ve test kimlikleri bulunur.
+2. Gereksinim story'leri ürün Backlog'unda kalır; analiz görevlerinin tamamlanması story'leri Done yapmaz.
+3. Öğretim üyesi davet kaydı mevcuttur; BROWSE_PROJECTS izni vardır, CREATE/EDIT/DELETE_ISSUES ve ADMINISTER_PROJECTS izinleri yoktur.
+4. planning/traceability.csv ve docs/testing.md üzerinden her gereksinimin nasıl sınanacağı görülebilir.
+Testler: inceleme/kanıt
+Yerel kimlik: S1-04
+Planlanan sprint: Sprint 1","8","odpt-s1-04"
+"41","Task","S4-01 | TypeScript 7 ve Bun web proje temelini oluştur","Sprint 4 teslimi. Kanıt: package.json, bun.lock, tsconfig.json
 
 Kabul kriterleri:
 1. TypeScript tam sürümü 7.0.2 ve Bun 1.4.4 kilitlenir.
@@ -325,7 +362,7 @@ Kabul kriterleri:
 Testler: inceleme/kanıt
 Yerel kimlik: S4-01
 Planlanan sprint: Sprint 4","7","odpt-s4-01"
-"38","Task","S4-02 | PostgreSQL veritabanını ve ilişkisel şemayı oluştur","Sprint 4 teslimi. Kanıt: database/migrations/001_initial.sql; bun run test:db
+"42","Task","S4-02 | PostgreSQL veritabanını ve ilişkisel şemayı oluştur","Sprint 4 teslimi. Kanıt: database/migrations/001_initial.sql; bun run test:db
 
 Kabul kriterleri:
 1. 10 alan tablosu; PK, FK, CHECK, UNIQUE ve gerekli indeksler oluşturulur.
@@ -333,7 +370,7 @@ Kabul kriterleri:
 Testler: inceleme/kanıt
 Yerel kimlik: S4-02
 Planlanan sprint: Sprint 4","7","odpt-s4-02"
-"39","Task","S4-03 | Drizzle modellerini ve Bun DB bağlantısını oluştur","Sprint 4 teslimi. Kanıt: src/db/schema.ts, src/db/client.ts, scripts/check-db.ts
+"43","Task","S4-03 | Drizzle modellerini ve Bun DB bağlantısını oluştur","Sprint 4 teslimi. Kanıt: src/db/schema.ts, src/db/client.ts, scripts/check-db.ts
 
 Kabul kriterleri:
 1. Tüm tablolar için TypeScript modelleri ve çıkarılan tipler tanımlıdır.
@@ -341,7 +378,7 @@ Kabul kriterleri:
 Testler: inceleme/kanıt
 Yerel kimlik: S4-03
 Planlanan sprint: Sprint 4","7","odpt-s4-03"
-"40","Task","S4-04 | Migration ve örnek veri komutlarını hazırla","Sprint 4 teslimi. Kanıt: scripts/migrate.ts, scripts/seed.ts
+"44","Task","S4-04 | Migration ve örnek veri komutlarını hazırla","Sprint 4 teslimi. Kanıt: scripts/migrate.ts, scripts/seed.ts
 
 Kabul kriterleri:
 1. Migration ve seed ikinci kez çalıştırıldığında çoğaltma veya veri kaybı olmaz.
@@ -349,7 +386,7 @@ Kabul kriterleri:
 Testler: inceleme/kanıt
 Yerel kimlik: S4-04
 Planlanan sprint: Sprint 4","7","odpt-s4-04"
-"41","Task","S4-05 | Veritabanı entegrasyon ve eşzamanlılık testlerini çalıştır","Sprint 4 teslimi. Kanıt: tests/database; docs/testing.md
+"45","Task","S4-05 | Veritabanı entegrasyon ve eşzamanlılık testlerini çalıştır","Sprint 4 teslimi. Kanıt: tests/database; docs/testing.md
 
 Kabul kriterleri:
 1. Testler _test adlı ayrı veritabanında çalışır.
@@ -357,7 +394,7 @@ Kabul kriterleri:
 Testler: inceleme/kanıt
 Yerel kimlik: S4-05
 Planlanan sprint: Sprint 4","7","odpt-s4-05"
-"42","Task","S4-06 | GitHub deposu ve CI doğrulamasını hazırla","Sprint 4 teslimi. Kanıt: https://github.com/aerendem/se342-project; .github/workflows/ci.yml
+"46","Task","S4-06 | GitHub deposu ve CI doğrulamasını hazırla","Sprint 4 teslimi. Kanıt: https://github.com/aerendem/se342-project; .github/workflows/ci.yml
 
 Kabul kriterleri:
 1. Kod ve belgeler GitHub deposunda sürümlenir.
@@ -365,7 +402,7 @@ Kabul kriterleri:
 Testler: inceleme/kanıt
 Yerel kimlik: S4-06
 Planlanan sprint: Sprint 4","7","odpt-s4-06"
-"43","Task","S4-07 | JIRA–GitHub geliştirme bağlantısını kur","Sprint 4 teslimi. Kanıt: JIRA development panel ve GitHub bağlantı kaydı; entegrasyon doğrulanmadan Done yapılmaz
+"47","Task","S4-07 | JIRA–GitHub geliştirme bağlantısını kur","Sprint 4 teslimi. Kanıt: JIRA development panel ve GitHub bağlantı kaydı; entegrasyon doğrulanmadan Done yapılmaz
 
 Kabul kriterleri:
 1. JIRA projesinde GitHub depo bağlantısı bulunur.
@@ -373,7 +410,7 @@ Kabul kriterleri:
 Testler: inceleme/kanıt
 Yerel kimlik: S4-07
 Planlanan sprint: Sprint 4","7","odpt-s4-07"
-"44","Task","S4-08 | UML, gereksinim ve test izlenebilirlik belgelerini sürümle","Sprint 4 teslimi. Kanıt: docs/requirements.md, docs/design.md, docs/testing.md, planning/traceability.csv
+"48","Task","S4-08 | UML, gereksinim ve test izlenebilirlik belgelerini sürümle","Sprint 4 teslimi. Kanıt: docs/requirements.md, docs/design.md, docs/testing.md, planning/traceability.csv
 
 Kabul kriterleri:
 1. Amaç, kapsam, roller, işlevsel/işlevsel olmayan gereksinimler ve açık sorular belgelenir.
@@ -382,15 +419,15 @@ Kabul kriterleri:
 Testler: inceleme/kanıt
 Yerel kimlik: S4-08
 Planlanan sprint: Sprint 4","7","odpt-s4-08"
-"45","Task","Amaç, kapsam, roller ve LLM kullanım kaydı","Ödevin problemi: görüşme, görev, teslim ve geri bildirimlerin farklı kanallarda dağılması. Amaç: bu kayıtları tek ortamda izlemek. Roller: öğrenci ve danışman. Kapsam: grup/proje, danışman eşleştirmesi, görüşmeler, görevler, sürümlü teslimler ve yetkilendirme. Kapsam dışı: notlandırma, görüntülü görüşme, üniversite SSO/OBS, ödeme, yönetici arayüzü. LLM: Codex gereksinim, şema, kod ve test taslağı üretti; varsayımlar kesin kuraldan ayrıldı, PostgreSQL testleriyle kod doğrulandı; paydaş kabulü yapılmadı. Ayrıntı: docs/requirements.md.
+"49","Task","Amaç, kapsam, roller ve LLM kullanım kaydı","Ödevin problemi: görüşme, görev, teslim ve geri bildirimlerin farklı kanallarda dağılması. Amaç: bu kayıtları tek ortamda izlemek. Roller: öğrenci ve danışman. Kapsam: grup/proje, danışman eşleştirmesi, görüşmeler, görevler, sürümlü teslimler ve yetkilendirme. Kapsam dışı: notlandırma, görüntülü görüşme, üniversite SSO/OBS, ödeme, yönetici arayüzü. LLM: Codex gereksinim, şema, kod ve test taslağı üretti; varsayımlar kesin kuraldan ayrıldı, PostgreSQL testleriyle kod doğrulandı; paydaş kabulü yapılmadı. Ayrıntı: docs/requirements.md.
 
 Kabul kriterleri:
 1. Amaç, kapsam, roller, iş kuralları ve açık sorular JIRA üzerinde erişilebilir.
 2. Öğretim üyesi projeyi görüntüleme yetkisiyle davet edilir.
 Testler: inceleme/kanıt
 Yerel kimlik: AN-01
-Planlanan sprint: Backlog","8","odpt-an-01"
-"46","Task","Test tasarımı, hata yönetimi ve kullanıcı kabul planı","docs/testing.md ve planning/traceability.csv üzerinden gereksinim–test ilişkilerini takip et. Hata kaydı: sürüm/ortam, ön koşul, yeniden üretme adımları, beklenen/gerçek sonuç, önem, kanıt ve yeniden test. UAT: grup oluşturma → görüşme → görev → teslim → düzeltme → yeni sürüm → onay. Birim, entegrasyon, sistem ve kabul testlerini her story ile birlikte planla.
+Planlanan sprint: Sprint 1","8","odpt-an-01"
+"50","Task","Test tasarımı, hata yönetimi ve kullanıcı kabul planı","docs/testing.md ve planning/traceability.csv üzerinden gereksinim–test ilişkilerini takip et. Hata kaydı: sürüm/ortam, ön koşul, yeniden üretme adımları, beklenen/gerçek sonuç, önem, kanıt ve yeniden test. UAT: grup oluşturma → görüşme → görev → teslim → düzeltme → yeni sürüm → onay. Birim, entegrasyon, sistem ve kabul testlerini her story ile birlikte planla.
 
 Kabul kriterleri:
 1. Her gereksinim testle eşleştirilir; çalıştırılmayan testler taslak olarak işaretlenir.
