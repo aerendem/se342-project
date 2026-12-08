@@ -6,6 +6,8 @@
 - Proje: **Öğrenci–Danışman Proje Takip Sistemi**, anahtar **ODPT**
 - [Backlog / Scrum board 2](https://aed-proje.atlassian.net/jira/software/c/projects/ODPT/boards/2/backlog)
 - Sprint 1: kimlik **3**, gereksinim analizi teslimleri
+- Sprint 2: kimlik **37**, UML ve arayüz tasarımı
+- Sprint 3: kimlik **38**, veritabanı ve MVP
 - Sprint 4: kimlik **4**, proje/veritabanı temeli
 - Depo: [aerendem/se342-project](https://github.com/aerendem/se342-project)
 
@@ -44,7 +46,11 @@ Beş analiz teslimi 2 Aralık 2026 tarihinde Sprint 1 altında doğrulandı. 20 
 
 Sprint 1'in JIRA yaşam döngüsü `future` olarak korundu; geçmiş başlangıç/bitiş tarihleri yazılmadı ve aktif Sprint 4 bu düzenlemede kapatılmadı. Teslimlerin Done olması ile sprintin başlatılıp kapatılması ayrı durumlardır.
 
-Sprint 2 ve 3'ün ayrıntılı öğretim üyesi yönergelerini kullanıcı sağlayacaktır. Ekran görüntüsündeki UML ve veritabanı başlıkları için mevcut çıktılar hazırdır; bu iki sprintin kapsamı ve kayıtları yönergeler geldiğinde düzenlenecektir.
+## Sprint 2 ve 3
+
+- Sprint 2 (epic ODPT-51): S2-01 ODPT-53, S2-02 ODPT-54, S2-03 ODPT-55, S2-04 ODPT-56, S2-05 ODPT-57, S2-06 ODPT-58 — UML/arayüz SVG ekleri ve GitHub bağlantıları yorumlarda. Ayrıntı: [sprint-2.md](sprints/sprint-2.md).
+- Sprint 3 (epic ODPT-52): S3-01 ODPT-59, S3-02 ODPT-60, S3-03 ODPT-61, S3-04 ODPT-62, MVP demosu ODPT-63 — ER diyagramı, PostgreSQL şeması, testler ve çalışan uygulama. Ayrıntı: [sprint-3.md](sprints/sprint-3.md).
+- İki sprint de JIRA'da `future` durumundadır (Sprint 1 ile aynı düzen); tasklar kanıtla Done yapıldı.
 
 ## Sprint 4
 
