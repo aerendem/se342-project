@@ -27,7 +27,6 @@ button.big{width:100%;font-size:17px;padding:14px;margin-top:14px}
 .badge.warn{background:#f6e3c5}.badge.ok{background:#d7ecd9}.badge.bad{background:#f3d2cb}
 .muted{color:#4c564f;font-size:14px}.small{font-size:13px}
 .error{background:#f3d2cb;border-radius:8px;padding:12px 16px;margin:0 0 12px}
-.okmsg{background:#d7ecd9;border-radius:8px;padding:12px 16px;margin:0 0 12px;font-weight:600}
 .nextstep{background:#fff8e6;border:2px solid #d99a2b;border-radius:10px;padding:16px 20px;margin:0 0 16px}
 .nextstep strong{font-size:17px}
 .item{border:1px solid #dfe3dd;border-radius:8px;padding:14px 16px;margin:0 0 10px;background:#fbfcfb}
@@ -74,7 +73,7 @@ hr.sep{border:0;border-top:1px solid #dfe3dd;margin:18px 0}
 <div id="modal" onclick="if(event.target===this)closeTask()"><div class="modalbox" id="modalbox"></div></div>
 <div id="toast" aria-live="polite"></div>
 <script>
-var me=null, okMsg='';
+var me=null;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fmt(d){return d?new Date(d).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}
 function daysLeft(due){var ms=new Date(due)-Date.now();var g=Math.ceil(Math.abs(ms)/864e5);if(ms>=0)return g==0?'Bugün son gün!':g+' gün kaldı';return g+' gün geçti (geç teslim kabul edilir)'}
@@ -166,7 +165,7 @@ async function tryLogin(email,password){
   catch(ex){loginPage(ex.message)}
 }
 function demoLogin(email){tryLogin(email,'123456')}
-async function logout(){await fetch('/api/logout',{method:'POST'});me=null;okMsg='';loginPage('')}
+async function logout(){await fetch('/api/logout',{method:'POST'});me=null;loginPage('')}
 function render(){ if(me) load(); else loginPage(''); }
 function meetingHtml(m){
   var i=statusInfo(m.status), att=(me.role=='advisor'&&m.status=='pending')?' attention':'';
@@ -336,7 +335,7 @@ async function load(){
     var d=await api('/api/dashboard');
     me=d.user;
     document.getElementById('who').innerHTML='<span style="margin-right:10px">'+esc(me.full_name)+' ('+(me.role=='advisor'?'Danışman':'Öğrenci')+')</span><button class="secondary" onclick="logout()">Çıkış yap</button>';
-    var h=(okMsg?'<div class="okmsg">'+esc(okMsg)+'</div>':''); okMsg='';
+    var h='';
     h+='<div class="card" style="padding:14px 20px"><strong style="font-size:18px">Merhaba '+esc(me.full_name.split(' ')[0])+', hoş geldiniz.</strong> <span class="muted">Rolünüz: '+(me.role=='advisor'?'Danışman':'Öğrenci')+'</span></div>';
     h+=nextStepHtml(d);
     if(me.role=='student'&&d.groups.length==0)h+=groupCreateHtml(d);

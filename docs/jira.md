@@ -51,6 +51,7 @@ Sprint 1'in JIRA yaşam döngüsü `future` olarak korundu; geçmiş başlangı�
 - Sprint 2 (epic ODPT-51): S2-01 ODPT-53, S2-02 ODPT-54, S2-03 ODPT-55, S2-04 ODPT-56, S2-05 ODPT-57, S2-06 ODPT-58 — UML/arayüz SVG ekleri ve GitHub bağlantıları yorumlarda. Ayrıntı: [sprint-2.md](sprints/sprint-2.md).
 - Sprint 3 (epic ODPT-52): S3-01 ODPT-59, S3-02 ODPT-60, S3-03 ODPT-61, S3-04 ODPT-62, MVP demosu ODPT-63 — ER diyagramı, PostgreSQL şeması, testler ve çalışan uygulama. Ayrıntı: [sprint-3.md](sprints/sprint-3.md).
 - İki sprint de JIRA'da `future` durumundadır (Sprint 1 ile aynı düzen); tasklar kanıtla Done yapıldı.
+- Aralık 2026 düzeltmesi: Sprint 1/2/3/4 taskları ve Sprint 2/3 epiclerine öğretmen teslim tarihleri due date olarak işlendi (20.10 / 04.11 / 10.11 / 17.11; MVP 09.12). Backlog’daki ürün story’lerine tarih konulmadı; her story’ye diyagram/ekran görüntüsü bağlantılı kanıt yorumu eklendi. Q-01–Q-08’e MVP karar notu yazıldı; kayıtlar açık bırakıldı. Eklerde PNG diyagramlar ve MVP ekran görüntüleri (pano, kart detayı, danışman paneli, giriş) var.
 
 ## Sprint 4
 
