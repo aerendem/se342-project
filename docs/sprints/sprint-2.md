@@ -1,4 +1,4 @@
-# Sprint 2 — UML + Arayüz Tasarımı
+# Sprint 2: UML + Arayüz Tasarımı
 
 Kural: Diyagramlar ilgili JIRA taskında ek (SVG/PNG) + yorumda GitHub bağlantısı olarak durur.
 

@@ -1,4 +1,4 @@
-# Sprint 3 — Veritabanı + MVP
+# Sprint 3: Veritabanı + MVP
 
 | İş | Çıktı | JIRA |
 | --- | --- | --- |

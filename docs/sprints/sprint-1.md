@@ -1,4 +1,4 @@
-# Sprint 1 — Gereksinim Analizi
+# Sprint 1: Gereksinim Analizi
 
 Teslim: gereksinim analizi + JIRA Backlog kayıtları (LMS'e dosya yok, kontrol JIRA'dan). Son tarih: 20.10.2026 23:59.
 

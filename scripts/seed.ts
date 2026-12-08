@@ -1,6 +1,6 @@
 import { connect } from "../src/db/client";
 
-export const DEMO_PASSWORD = "123456"; // MVP demo only — change before any real deployment.
+export const DEMO_PASSWORD = "123456"; // MVP demo only: change before any real deployment.
 
 export async function seed(client: ReturnType<typeof connect>) {
   const demoHash = await Bun.password.hash(DEMO_PASSWORD);
@@ -26,9 +26,10 @@ export async function seed(client: ReturnType<typeof connect>) {
       ('30000000-0000-4000-8000-000000000002','20000000-0000-4000-8000-000000000003',1)
       ON CONFLICT DO NOTHING`;
     await tx`INSERT INTO projects(id,group_id,title,description) VALUES
-      ('40000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','Öğrenci–Danışman Proje Takibi','Görüşme, görev ve teslim süreçlerini tek ortamda izleme.'),
+      ('40000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','Öğrenci–Danışman Proje Takibi','Görüşme, görev ve teslim kayıtları.'),
       ('40000000-0000-4000-8000-000000000002','30000000-0000-4000-8000-000000000002','Kütüphane Rezervasyon Projesi','Yetki sınırlarını sınamak için ikinci örnek proje.')
       ON CONFLICT (id) DO NOTHING`;
+    await tx`UPDATE projects SET description = 'Görüşme, görev ve teslim kayıtları.' WHERE id = '40000000-0000-4000-8000-000000000001' AND description LIKE '%tek ortamda%'`;
     await tx`INSERT INTO tasks(id,group_id,assigned_by,title,description,due_at) VALUES
       ('50000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','Gereksinim analizini hazırlayın','İşlevsel gereksinimleri kabul kriterleriyle yazın.',now()+interval '7 days')
       ON CONFLICT (id) DO NOTHING`;

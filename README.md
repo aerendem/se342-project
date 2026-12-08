@@ -2,9 +2,9 @@
 
 SE342 projesinin **çalışan MVP** teslimi: Sprint 1 (gereksinim analizi), Sprint 2 (UML + arayüz tasarımı), Sprint 3 (PostgreSQL veritabanı) ve Sprint 4 (proje temeli/GitHub) tamamlandı. Uygulama yerelde çalışır: demo giriş, grup/proje, görüşme planlama/onay, görev, dosya teslimi (sürümlü) ve danışman değerlendirmesi (onay/düzeltme) vardır.
 
-**Teknoloji:** TypeScript **7.0.2**, Bun **1.4.4**, PostgreSQL **16**, Drizzle ORM **0.45.4**. Web uygulaması; ücretli hosting veya API anahtarı gerekmez, her şey kendi bilgisayarınızda çalışır.
+**Teknoloji:** TypeScript **7.0.2**, **React 19 + Vite** (arayüz, `src/web/`), Bun **1.4.4** (API + statik sunucu), PostgreSQL **16**, Drizzle ORM **0.45.4**, bildirimler **Sonner**. Web uygulaması; ücretli hosting veya API anahtarı gerekmez, her şey kendi bilgisayarınızda çalışır. Başlatma `bun run start` önce arayüzü derler (`build:web`), sonra sunucuyu açar.
 
-**Demo hesaplar** (seed sonrası, yalnız sınav demosu için): parola `123456` — danışman `danisman1@example.test`, öğrenciler `ogrenci1@example.test` ve `ogrenci2@example.test` (diğerleri: `danisman2@`, `ogrenci3@`, `ogrenci4@`).
+**Demo hesaplar** (seed sonrası, yalnız sınav demosu için): parola `123456`: danışman `danisman1@example.test`, öğrenciler `ogrenci1@example.test` ve `ogrenci2@example.test` (diğerleri: `danisman2@`, `ogrenci3@`, `ogrenci4@`).
 
 - [JIRA Backlog](https://aed-proje.atlassian.net/jira/software/c/projects/ODPT/boards/2/backlog)
 - [GitHub deposu](https://github.com/aerendem/se342-project)
@@ -72,7 +72,8 @@ Bu teslimde **6 birim testi (3 izlenebilirlik + 3 MVP dosya yardımcısı) ve 26
 
 ```text
 src/db/                 Drizzle modelleri ve Bun SQL bağlantısı
-src/server.ts           DB bağlantısını doğrulayan /health endpointi
+src/web/                React arayüzü (pano, kart detayı, giriş; Sonner toast)
+src/server.ts           JSON API + dist statik sunumu ve /health
 database/migrations/    Sürümlü PostgreSQL şeması, kısıtlar ve tetikleyiciler
 scripts/                Yerel DB, migration, seed, bağlantı ve JIRA dışa aktarımı
 tests/                  İzlenebilirlik ve gerçek PostgreSQL entegrasyon testleri

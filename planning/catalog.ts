@@ -6,7 +6,7 @@ export interface Requirement {
 export const epics = [
   { id: "E-01", title: "Kimlik ve yetkilendirme", goal: "Öğrenci kendi grubunun, danışman sorumlu olduğu grupların kayıtlarını güvenli biçimde yönetir." },
   { id: "E-02", title: "Grup ve proje yönetimi", goal: "En fazla iki kişilik gruplar, proje bilgileri ve danışman eşleştirmesi izlenir." },
-  { id: "E-03", title: "Görüşme planlama", goal: "Uygun saatler, talepler ve görüşme durumları tek ortamda tutulur." },
+  { id: "E-03", title: "Görüşme planlama", goal: "Uygun saatler, talepler ve görüşme durumları tutulur." },
   { id: "E-04", title: "Görev takibi", goal: "Açıklama, son teslim tarihi ve ilerleme durumu görünür hale gelir." },
   { id: "E-05", title: "Teslim ve geri bildirim", goal: "Dosyalar sürümlenir; onay ve düzeltme geçmişi korunur." },
   { id: "E-06", title: "Kalite ve kullanıcı kabulü", goal: "Gereksinimler ölçülebilir testlere ve kabul kanıtlarına bağlanır." },

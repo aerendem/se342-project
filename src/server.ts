@@ -1,5 +1,5 @@
 import { connect, root } from "./db/client";
-import { PAGE } from "./page";
+// Frontend is the Vite build in dist/ (bun run build:web); API routes stay below.
 import { hasExpectedMagic, mediaTypeForName, safeFileName, sha256Hex, MAX_FILES, MAX_FILE_BYTES } from "./helpers";
 import { mkdir, unlink } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -266,7 +266,16 @@ const server = Bun.serve({
       try { await client`select 1`; return json({ status: "ok", database: "postgresql", phase: "mvp" }); }
       catch { return json({ status: "unavailable" }, 503); }
     }
-    if (url.pathname === "/") return new Response(PAGE, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+    if (!url.pathname.startsWith("/api/")) {
+      const distDir = resolve(root, "dist");
+      const filePath = url.pathname === "/" ? resolve(distDir, "index.html") : resolve(distDir, `.${url.pathname}`);
+      if (filePath.startsWith(distDir)) {
+        const file = Bun.file(filePath);
+        if (await file.exists()) return new Response(file);
+      }
+      if (url.pathname !== "/") return fail("not_found", 404);
+      return new Response("Frontend bulunamadı. Önce `bun run build:web` çalıştırın.", { status: 503 });
+    }
     if (url.pathname.startsWith("/api/")) {
       try { return await handleApi(request, url); }
       catch (e) { console.error(e); return fail("Sunucu hatası oluştu.", 500); }

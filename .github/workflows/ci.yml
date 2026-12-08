@@ -28,6 +28,7 @@ jobs:
           bun-version: 1.4.4
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
+      - run: bun run build:web
       - run: bun test tests/unit
       - run: bun run test:db
       - run: bun run jira:export && git diff --exit-code -- planning/

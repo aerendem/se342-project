@@ -28,9 +28,9 @@
     "type": "Epic",
     "parent": "",
     "summary": "Görüşme planlama",
-    "description": "Uygun saatler, talepler ve görüşme durumları tek ortamda tutulur.",
+    "description": "Uygun saatler, talepler ve görüşme durumları tutulur.",
     "acceptance": [
-      "Uygun saatler, talepler ve görüşme durumları tek ortamda tutulur."
+      "Uygun saatler, talepler ve görüşme durumları tutulur."
     ],
     "tests": [],
     "sprint": ""
@@ -874,7 +874,7 @@
     "type": "Task",
     "parent": "E-08",
     "summary": "Amaç, kapsam, roller ve LLM kullanım kaydı",
-    "description": "Ödevin problemi: görüşme, görev, teslim ve geri bildirimlerin farklı kanallarda dağılması. Amaç: bu kayıtları tek ortamda izlemek. Roller: öğrenci ve danışman. Kapsam: grup/proje, danışman eşleştirmesi, görüşmeler, görevler, sürümlü teslimler ve yetkilendirme. Kapsam dışı: notlandırma, görüntülü görüşme, üniversite SSO/OBS, ödeme, yönetici arayüzü. LLM: Codex gereksinim, şema, kod ve test taslağı üretti; varsayımlar kesin kuraldan ayrıldı, PostgreSQL testleriyle kod doğrulandı; paydaş kabulü yapılmadı. Ayrıntı: docs/requirements.md.",
+    "description": "Ödevin problemi: görüşme, görev, teslim ve geri bildirimlerin farklı kanallarda dağılması. Amaç: bu kayıtları izlemek. Roller: öğrenci ve danışman. Kapsam: grup/proje, danışman eşleştirmesi, görüşmeler, görevler, sürümlü teslimler ve yetkilendirme. Kapsam dışı: notlandırma, görüntülü görüşme, üniversite SSO/OBS, ödeme, yönetici arayüzü. LLM: Codex gereksinim, şema, kod ve test taslağı üretti; varsayımlar kesin kuraldan ayrıldı, PostgreSQL testleriyle kod doğrulandı; paydaş kabulü yapılmadı. Ayrıntı: docs/requirements.md.",
     "acceptance": [
       "Amaç, kapsam, roller, iş kuralları ve açık sorular JIRA üzerinde erişilebilir.",
       "Öğretim üyesi projeyi görüntüleme yetkisiyle davet edilir."

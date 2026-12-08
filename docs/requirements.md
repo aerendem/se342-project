@@ -1,10 +1,10 @@
 # Gereksinim analizi
 
-Sürüm 0.1 — 18 Kasım 2026. Kaynak: öğretim üyesinin başlangıç metni, Hafta 5–8 ekran görüntüsü ve kullanıcının teknoloji tercihleri. Bu belge bir paydaş görüşmesi yapıldığını veya varsayımların öğretim üyesince onaylandığını iddia etmez.
+Sürüm 0.1: 18 Kasım 2026. Kaynak: öğretim üyesinin başlangıç metni, Hafta 5–8 ekran görüntüsü ve kullanıcının teknoloji tercihleri. Bu belge bir paydaş görüşmesi yapıldığını veya varsayımların öğretim üyesince onaylandığını iddia etmez.
 
 ## Problem, amaç ve başarı ölçütü
 
-Öğrenci ve danışman görüşmeleri, görevler, dosya teslimleri ve geri bildirimler farklı kanallara dağıldığında son tarih, düzeltme ve ilerleme takibi güçleşir. Sistem bu kayıtları grup/proje bağlamında tek ortamda tutar. Öğrenci kendi grubunun çalışmasını; danışman sorumlu olduğu grupların sürecini takip eder.
+Öğrenci ve danışman görüşmeleri, görevler, dosya teslimleri ve geri bildirimler farklı kanallara dağıldığında son tarih, düzeltme ve ilerleme takibi güçleşir. Sistem bu kayıtları grup/proje bağlamında tutar. Öğrenci kendi grubunun çalışmasını; danışman sorumlu olduğu grupların sürecini takip eder.
 
 Başarı yalnız uygulamanın açılmasıyla ölçülmez. Her gereksinim JIRA kaydına, açık kabul kriterine, test senaryosuna ve sonunda yürütme kanıtına bağlanmalıdır. Onay gerektiren belirsizlikler ayrı karar kayıtlarında izlenir.
 

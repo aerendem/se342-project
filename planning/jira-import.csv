@@ -13,10 +13,10 @@ Kabul kriterleri:
 Testler: inceleme/kanıt
 Yerel kimlik: E-02
 Planlanan sprint: Backlog","","odpt-e-02"
-"3","Epic","Görüşme planlama","Uygun saatler, talepler ve görüşme durumları tek ortamda tutulur.
+"3","Epic","Görüşme planlama","Uygun saatler, talepler ve görüşme durumları tutulur.
 
 Kabul kriterleri:
-1. Uygun saatler, talepler ve görüşme durumları tek ortamda tutulur.
+1. Uygun saatler, talepler ve görüşme durumları tutulur.
 Testler: inceleme/kanıt
 Yerel kimlik: E-03
 Planlanan sprint: Backlog","","odpt-e-03"
@@ -520,7 +520,7 @@ Kabul kriterleri:
 Testler: inceleme/kanıt
 Yerel kimlik: MVP-01
 Planlanan sprint: Sprint 3","10","odpt-mvp-01"
-"62","Task","Amaç, kapsam, roller ve LLM kullanım kaydı","Ödevin problemi: görüşme, görev, teslim ve geri bildirimlerin farklı kanallarda dağılması. Amaç: bu kayıtları tek ortamda izlemek. Roller: öğrenci ve danışman. Kapsam: grup/proje, danışman eşleştirmesi, görüşmeler, görevler, sürümlü teslimler ve yetkilendirme. Kapsam dışı: notlandırma, görüntülü görüşme, üniversite SSO/OBS, ödeme, yönetici arayüzü. LLM: Codex gereksinim, şema, kod ve test taslağı üretti; varsayımlar kesin kuraldan ayrıldı, PostgreSQL testleriyle kod doğrulandı; paydaş kabulü yapılmadı. Ayrıntı: docs/requirements.md.
+"62","Task","Amaç, kapsam, roller ve LLM kullanım kaydı","Ödevin problemi: görüşme, görev, teslim ve geri bildirimlerin farklı kanallarda dağılması. Amaç: bu kayıtları izlemek. Roller: öğrenci ve danışman. Kapsam: grup/proje, danışman eşleştirmesi, görüşmeler, görevler, sürümlü teslimler ve yetkilendirme. Kapsam dışı: notlandırma, görüntülü görüşme, üniversite SSO/OBS, ödeme, yönetici arayüzü. LLM: Codex gereksinim, şema, kod ve test taslağı üretti; varsayımlar kesin kuraldan ayrıldı, PostgreSQL testleriyle kod doğrulandı; paydaş kabulü yapılmadı. Ayrıntı: docs/requirements.md.
 
 Kabul kriterleri:
 1. Amaç, kapsam, roller, iş kuralları ve açık sorular JIRA üzerinde erişilebilir.
