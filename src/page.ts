@@ -43,9 +43,36 @@ code{background:#eef0ee;padding:1px 5px;border-radius:4px}
 .reviewbox{border-radius:8px;padding:12px 14px;margin-top:10px}
 .reviewbox.ok{background:#d7ecd9}.reviewbox.fix{background:#f6e3c5}
 hr.sep{border:0;border-top:1px solid #dfe3dd;margin:18px 0}
+.board{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity}
+.col{flex:0 0 264px;max-width:264px;background:#e9eee9;border-radius:10px;padding:12px;scroll-snap-align:start;align-self:flex-start}
+.colhead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 4px}
+.colhead strong{font-size:15px}
+.colcount{background:#fff;border:1px solid #c3cec2;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:700}
+.colhelp{font-size:12px;color:#4c564f;margin:0 2px 10px}
+.kcard{background:#fff;border:1px solid #d5dcd3;border-radius:8px;padding:12px 14px;margin:0 0 10px;box-shadow:0 1px 2px rgba(29,36,32,.08);cursor:pointer}
+.kcard:hover{border-color:#205c4b}
+.kcard .ktitle{font-weight:700;font-size:16px;line-height:1.35}
+.kcard .kdesc{font-size:13px;color:#4c564f;margin:4px 0 8px}
+.kcard button{width:100%;margin:8px 0 0}
+.kcard button.secondary{width:100%}
+.emptycard{border:2px dashed #b9c4b8;border-radius:8px;padding:14px;text-align:center;color:#6b776e;font-size:13px;margin:0 0 10px}
+.duetag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#e7ece7}
+.duetag.late{background:#f3d2cb}.duetag.soon{background:#f6e3c5}
+#modal{display:none;position:fixed;inset:0;background:rgba(20,28,24,.55);overflow-y:auto;padding:24px 14px;z-index:50}
+#modal.open{display:block}
+.modalbox{background:#fff;border-radius:12px;max-width:780px;margin:0 auto;padding:20px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,480px)}
+.toast{display:flex;gap:10px;align-items:flex-start;width:100%;background:#1d2420;color:#fff;border-radius:10px;padding:13px 16px;font-size:15px;box-shadow:0 6px 22px rgba(20,28,24,.35);animation:tin .18s ease-out}
+.toast.success{background:#205c4b}.toast.error{background:#8a3324}
+.toast .tmsg{flex:1}.toast .tx{background:transparent;border:0;color:#fff;padding:0;margin:0;min-height:0;font-size:17px;cursor:pointer}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.toast{animation:none}}
+@media (max-width:640px){.col{flex-basis:82vw;max-width:82vw}}
 </style></head><body>
 <header class="top"><div class="headrow"><div><h1>Öğrenci–Danışman Proje Takip Sistemi</h1><p>Görüşme • Görev • Teslim • Geri bildirim — hepsi tek sayfada</p></div><span id="who"></span></div></header>
 <main id="app"><p>Yükleniyor…</p></main>
+<div id="modal" onclick="if(event.target===this)closeTask()"><div class="modalbox" id="modalbox"></div></div>
+<div id="toast" aria-live="polite"></div>
 <script>
 var me=null, okMsg='';
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -72,10 +99,47 @@ async function api(path,opts){
   return d;
 }
 function post(path,body){return api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}
-async function act(fn,msg){try{await fn();okMsg=msg||'İşleminiz tamamlandı.';load();}catch(e){showMsg(e.message,false)}}
+// --- Toast (single root toaster + toast.success/error API, Sonner-style) ---
+// One #toast container is mounted once at the body root (above the modal);
+// callers use toast.success/error/loading/promise with update-by-id.
+var toastSeq=0;
+function toast(msg,opts){
+  opts=opts||{}; var box=document.getElementById('toast'); if(!box)return null;
+  var id=opts.id||('t'+(++toastSeq));
+  var el=box.querySelector('[data-tid="'+id+'"]');
+  if(el){ el.className='toast '+(opts.type||'success'); el.querySelector('.tmsg').textContent=msg; }
+  else{
+    while(box.children.length>=3)box.firstChild.remove();
+    el=document.createElement('div'); el.className='toast '+(opts.type||'success'); el.dataset.tid=id;
+    var span=document.createElement('span'); span.className='tmsg'; span.textContent=msg;
+    var x=document.createElement('button'); x.className='tx'; x.type='button'; x.setAttribute('aria-label','Kapat'); x.textContent='×';
+    x.onclick=function(){toast.dismiss(id)};
+    el.appendChild(span); el.appendChild(x); box.appendChild(el);
+  }
+  if(opts.duration!==Infinity)setTimeout(function(){toast.dismiss(id)},opts.duration||4000);
+  return id;
+}
+toast.success=function(msg,opts){return toast(msg,Object.assign({},opts,{type:'success'}))};
+toast.error=function(msg,opts){return toast(msg,Object.assign({},opts,{type:'error'}))};
+toast.loading=function(msg,opts){return toast(msg,Object.assign({},opts,{type:'',duration:Infinity}))};
+toast.dismiss=function(id){
+  var box=document.getElementById('toast'); if(!box)return;
+  if(!id){box.innerHTML='';return}
+  var el=box.querySelector('[data-tid="'+id+'"]'); if(el)el.remove();
+};
+toast.promise=function(p,msgs){
+  var id=toast.loading(msgs.loading||'İşleniyor…');
+  return Promise.resolve(p).then(function(v){toast.success(typeof msgs.success=='function'?msgs.success(v):msgs.success,{id:id});return v})
+    .catch(function(e){toast.error(typeof msgs.error=='function'?msgs.error(e):(msgs.error||e.message||'Hata oluştu'),{id:id});throw e});
+};
+function showToast(msg,type){ if(type=='error')toast.error(msg); else toast.success(msg); }
+async function act(fn,msg){
+  try{ await toast.promise((async function(){return fn()})(),{loading:'İşlem yapılıyor…',success:msg||'İşleminiz tamamlandı.',error:function(err){return err.message||'Hata oluştu'}}); load(); }
+  catch(e){ /* toast.promise already showed the error */ }
+}
 function f(id){var el=document.getElementById(id);return el?el.value.trim():''}
 function iso(id){var v=f(id);return v?new Date(v).toISOString():''}
-function showMsg(text,ok){document.getElementById('app').innerHTML='<div class="'+(ok?'okmsg':'error')+'">'+esc(text)+'</div><p><button onclick="load()">Panele dön</button></p>'}
+function showMsg(text,ok){showToast(text, ok===false?'error':'success')}
 function loginPage(err){
   document.getElementById('who').textContent='';
   document.getElementById('app').innerHTML=
@@ -98,7 +162,7 @@ function loginPage(err){
   document.getElementById('loginForm').onsubmit=async function(e){e.preventDefault();tryLogin(f('email'),f('password'))};
 }
 async function tryLogin(email,password){
-  try{me=await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password})});okMsg='Giriş başarılı. Hoş geldiniz!';load();}
+  try{me=await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password})});load();showToast('Giriş başarılı. Hoş geldiniz!','success');}
   catch(ex){loginPage(ex.message)}
 }
 function demoLogin(email){tryLogin(email,'123456')}
@@ -165,6 +229,42 @@ function submitWork(e,taskId){e.preventDefault();act(async function(){
   for(var i=0;i<files.length;i++)fd.append('files',files[i]);
   await api('/api/submissions',{method:'POST',body:fd});
 },'Tesliminiz alındı. Danışmanınız değerlendirdiğinde burada görünecek.')}
+// --- Trello-style board: columns = task status, cards = tasks, click opens detail ---
+var taskById={};
+function dueTag(t){
+  var ms=new Date(t.due_at)-Date.now(), cls='', txt=fmt(t.due_at);
+  if(t.status!='approved'&&ms<0){cls=' late';txt+=' (geçti)'}
+  else if(t.status!='approved'&&ms<2*864e5){cls=' soon'}
+  return '<span class="duetag'+cls+'">Son teslim: '+esc(txt)+'</span>';
+}
+function taskCardHtml(t){
+  var latest=(t.submissions||[]).at(-1), meta='';
+  if(latest)meta='<div class="small muted">Sürüm '+latest.version+' · '+(latest.files||[]).length+' dosya</div>';
+  if(latest&&latest.review&&latest.review.decision=='revision_requested')meta+='<div class="small" style="margin-top:4px"><strong>Düzeltme notu:</strong> '+esc(latest.review.feedback.slice(0,90))+(latest.review.feedback.length>90?'…':'')+'</div>';
+  var action='';
+  if(me.role=='student'&&t.status=='todo')action='<button onclick="event.stopPropagation();startTask(\\''+t.id+'\\')">Çalışmaya başla</button>';
+  else if(me.role=='student'&&(t.status=='in_progress'))action='<button onclick="event.stopPropagation();openTask(\\''+t.id+'\\')">Teslim et</button>';
+  else if(me.role=='student'&&t.status=='revision_requested')action='<button onclick="event.stopPropagation();openTask(\\''+t.id+'\\')">Yeni sürüm yükle</button>';
+  else if(me.role=='advisor'&&t.status=='submitted')action='<button onclick="event.stopPropagation();openTask(\\''+t.id+'\\')">Değerlendir</button>';
+  else action='<button class="secondary" onclick="event.stopPropagation();openTask(\\''+t.id+'\\')">Kartı aç</button>';
+  return '<div class="kcard" onclick="openTask(\\''+t.id+'\\')"><div class="ktitle">'+esc(t.title)+'</div>'+
+  '<div class="kdesc">'+esc(t.description)+'</div>'+dueTag(t)+meta+action+'</div>';
+}
+function boardHtml(g){
+  var cols=[['todo','Yapılacak','Başlanmayı bekleyenler'],['in_progress','Devam Ediyor','Öğrencinin üzerinde çalıştıkları'],['submitted','Teslim Edildi','Danışman değerlendirmesi bekliyor'],['revision_requested','Düzeltme İstendi','Yeni sürüm bekleniyor'],['approved','Onaylandı','Bitmiş kartlar']];
+  return '<div class="board">'+cols.map(function(c){
+    var cards=(g.tasks||[]).filter(function(t){return t.status==c[0]});
+    return '<div class="col"><div class="colhead"><strong>'+c[1]+'</strong><span class="colcount">'+cards.length+'</span></div><p class="colhelp">'+c[2]+'</p>'+
+    (cards.map(taskCardHtml).join('')||'<div class="emptycard">Bu sütunda kart yok</div>')+'</div>';
+  }).join('')+'</div>';
+}
+function openTask(id){
+  var t=taskById[id]; if(!t)return;
+  document.getElementById('modalbox').innerHTML='<button class="secondary" onclick="closeTask()" style="float:right;margin:0 0 8px">× Kapat</button>'+taskHtml(t);
+  document.getElementById('modal').classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeTask(){var m=document.getElementById('modal'); if(m)m.classList.remove('open'); document.body.style.overflow='';}
+document.addEventListener('keydown',function(e){if(e.key=='Escape')closeTask()});
 function nextStepHtml(d){
   var msg='';
   if(me.role=='student'){
@@ -220,15 +320,15 @@ function groupHtml(g){
     } else if(!g.advisor_id) h+='<p class="muted">Grubunuza danışman seçilmediği için görüşme talep edemezsiniz.</p>';
     else h+='<p class="muted">Danışmanınız henüz uygun saat açmadı. Saat açınca burada görünecek.</p>';
   }
-  h+='<h3><span class="stepnum">3</span>Görevler ve teslimler</h3><p class="help">Danışmanınızın verdiği görevler burada listelenir. Durumunuz her kartta yazmaktadır; sırasıyla: başlayın → teslim edin → danışman değerlendirsin.</p>';
+  h+='<h3><span class="stepnum">3</span>Görev Panosu</h3><p class="help">Kartlar soldan sağa ilerler: <strong>Yapılacak → Devam Ediyor → Teslim Edildi → Düzeltme/Onay</strong>. Bir karta tıklayınca detay açılır; teslim ve değerlendirme orada yapılır. Diğer sütunlar için panoyu sağa kaydırın →</p>';
   if(me.role=='advisor'){
-    h+='<form id="task-'+g.id+'" class="item"><strong>Bu gruba yeni görev ata</strong>'+
+    h+='<form id="task-'+g.id+'" class="item" style="border:2px dashed #205c4b"><strong>+ Yeni görev kartı ekle</strong>'+
     '<label>Görev başlığı</label><input id="tt-'+g.id+'" required placeholder="Örn. Gereksinim analizini hazırlayın">'+
-    '<label>Açıklama (öğrenci bunu okuyacak)</label><textarea id="td-'+g.id+'" rows="2" required placeholder="Ne yapılacak, hangi dosyalar teslim edilecek?"></textarea>'+
+    '<label>Açıklama (öğrenci kartta bunu okuyacak)</label><textarea id="td-'+g.id+'" rows="2" required placeholder="Ne yapılacak, hangi dosyalar teslim edilecek?"></textarea>'+
     '<label>Son teslim tarihi</label><input id="tdu-'+g.id+'" type="datetime-local" required>'+
-    '<button type="submit">Görevi ata</button></form>';
+    '<button type="submit">Kartı panoya ekle</button></form>';
   }
-  h+=(g.tasks.map(taskHtml).join('')||'<p class="muted">Henüz görev yok. '+(me.role=='student'?'Danışmanınız görev atadığında burada görünecek.':'Yukarıdaki formu kullanarak ilk görevi atayın.')+'</p>');
+  h+=boardHtml(g);
   return h+'</div>';
 }
 async function load(){
@@ -247,6 +347,7 @@ async function load(){
       '<div><label for="send">Bitiş</label><input id="send" type="datetime-local" required></div></div>'+
       '<button type="submit">Bu saati ekle</button></form></div>';
     }
+    taskById={}; d.groups.forEach(function(g){(g.tasks||[]).forEach(function(t){taskById[t.id]=t})});
     h+=d.groups.map(groupHtml).join('');
     if(me.role=='advisor'&&d.groups.length==0)h+='<div class="card"><p class="muted">Henüz sorumlu olduğunuz grup yok. Bir öğrenci grup oluşturup sizi danışman seçtiğinde grubunuz burada görünecektir.</p></div>';
     document.getElementById('app').innerHTML=h;
