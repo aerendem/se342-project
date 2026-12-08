@@ -1,6 +1,9 @@
 import { connect } from "../src/db/client";
 
+export const DEMO_PASSWORD = "123456"; // MVP demo only — change before any real deployment.
+
 export async function seed(client: ReturnType<typeof connect>) {
+  const demoHash = await Bun.password.hash(DEMO_PASSWORD);
   await client.begin(async (tx) => {
     await tx`SELECT pg_advisory_xact_lock(3422027)`;
     await tx`INSERT INTO users(id,email,full_name,role) VALUES
@@ -11,6 +14,8 @@ export async function seed(client: ReturnType<typeof connect>) {
       ('20000000-0000-4000-8000-000000000003','ogrenci3@example.test','Örnek Öğrenci C','student'),
       ('20000000-0000-4000-8000-000000000004','ogrenci4@example.test','Örnek Öğrenci D','student')
       ON CONFLICT (id) DO NOTHING`;
+    // Demo login for the midterm MVP: only fill accounts that have no password yet.
+    await tx`UPDATE users SET password_hash = ${demoHash} WHERE password_hash IS NULL AND email LIKE '%@example.test'`;
     await tx`INSERT INTO project_groups(id,name,created_by,advisor_id) VALUES
       ('30000000-0000-4000-8000-000000000001','Grup A','20000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001'),
       ('30000000-0000-4000-8000-000000000002','Grup B','20000000-0000-4000-8000-000000000003','10000000-0000-4000-8000-000000000002')
@@ -34,6 +39,6 @@ export async function seed(client: ReturnType<typeof connect>) {
 }
 if (import.meta.main) {
   const client = connect();
-  try { await seed(client); console.log("Örnek veri hazır: 6 kullanıcı, 2 grup, 2 proje, 1 görev, 1 görüşme saati. Giriş parolası oluşturulmadı."); }
+  try { await seed(client); console.log("Örnek veri hazır: 6 kullanıcı, 2 grup, 2 proje, 1 görev, 1 görüşme saati. Demo giriş parolası: 123456 (yalnız demo hesaplar)."); }
   finally { await client.close(); }
 }

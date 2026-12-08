@@ -96,6 +96,30 @@
     "sprint": ""
   },
   {
+    "id": "E-09",
+    "type": "Epic",
+    "parent": "",
+    "summary": "Sprint 2: UML ve arayüz tasarımı",
+    "description": "UML diyagramları ve öğrenci/danışman arayüz tasarımları ilgili JIRA kayılarına SVG/PNG ek ve bağlantı olarak verilir.",
+    "acceptance": [
+      "UML diyagramları ve öğrenci/danışman arayüz tasarımları ilgili JIRA kayılarına SVG/PNG ek ve bağlantı olarak verilir."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
+    "id": "E-10",
+    "type": "Epic",
+    "parent": "",
+    "summary": "Sprint 3: Veritabanı yaratılması ve MVP",
+    "description": "PostgreSQL şeması, ER diyagramı, bütünlük testleri ve çalışan MVP demosu teslim edilir.",
+    "acceptance": [
+      "PostgreSQL şeması, ER diyagramı, bütünlük testleri ve çalışan MVP demosu teslim edilir."
+    ],
+    "tests": [],
+    "sprint": ""
+  },
+  {
     "id": "FR-01",
     "type": "Story",
     "parent": "E-01",
@@ -702,6 +726,148 @@
     ],
     "tests": [],
     "sprint": "Sprint 4"
+  },
+  {
+    "id": "S2-01",
+    "type": "Task",
+    "parent": "E-09",
+    "summary": "S2-01 | Kullanım senaryosu diyagramını JIRA'ya ekle",
+    "description": "Sprint 2 teslimi. Kanıt: docs/diagrams/use-case.svg; docs/diagrams/use-case.png; docs/sprints/sprint-2.md",
+    "acceptance": [
+      "Öğrenci ve danışman aktörleri ile temel kullanım durumları gösterilir.",
+      "SVG ve PNG kopyaları ilgili JIRA taskına eklenir; yoruma GitHub bağlantısı yazılır."
+    ],
+    "tests": [],
+    "sprint": "Sprint 2"
+  },
+  {
+    "id": "S2-02",
+    "type": "Task",
+    "parent": "E-09",
+    "summary": "S2-02 | Sınıf diyagramını JIRA'ya ekle",
+    "description": "Sprint 2 teslimi. Kanıt: docs/diagrams/class-diagram.svg; docs/diagrams/class-diagram.png",
+    "acceptance": [
+      "10 model ve ilişkileri alan adlarıyla gösterilir.",
+      "SVG/PNG JIRA taskına eklenir; bağlantı yoruma yazılır."
+    ],
+    "tests": [],
+    "sprint": "Sprint 2"
+  },
+  {
+    "id": "S2-03",
+    "type": "Task",
+    "parent": "E-09",
+    "summary": "S2-03 | Görüşme ve görev durum diyagramlarını ekle",
+    "description": "Sprint 2 teslimi. Kanıt: docs/diagrams/state-diagrams.svg; docs/diagrams/state-diagrams.png",
+    "acceptance": [
+      "Görüşme: pending/approved/rejected/cancelled geçişleri gösterilir.",
+      "Görev: todo/in_progress/submitted/revision_requested/approved geçişleri gösterilir."
+    ],
+    "tests": [],
+    "sprint": "Sprint 2"
+  },
+  {
+    "id": "S2-04",
+    "type": "Task",
+    "parent": "E-09",
+    "summary": "S2-04 | Teslim ve değerlendirme sıralama diyagramını ekle",
+    "description": "Sprint 2 teslimi. Kanıt: docs/diagrams/sequence-diagram.svg; docs/diagrams/sequence-diagram.png",
+    "acceptance": [
+      "Öğrenci, API, PostgreSQL, dosya deposu ve danışman adımları sıralanır.",
+      "SVG/PNG JIRA taskına eklenir; bağlantı yoruma yazılır."
+    ],
+    "tests": [],
+    "sprint": "Sprint 2"
+  },
+  {
+    "id": "S2-05",
+    "type": "Task",
+    "parent": "E-09",
+    "summary": "S2-05 | Öğrenci arayüz tasarımını ekle",
+    "description": "Sprint 2 teslimi. Kanıt: docs/diagrams/ui-student.svg; docs/diagrams/ui-student.png; src/page.ts",
+    "acceptance": [
+      "Giriş ve öğrenci paneli ekranları SVG/PNG mockup olarak verilir.",
+      "Mockup, çalışan MVP ekranlarıyla aynı akışı gösterir."
+    ],
+    "tests": [],
+    "sprint": "Sprint 2"
+  },
+  {
+    "id": "S2-06",
+    "type": "Task",
+    "parent": "E-09",
+    "summary": "S2-06 | Danışman arayüz tasarımını ekle",
+    "description": "Sprint 2 teslimi. Kanıt: docs/diagrams/ui-advisor.svg; docs/diagrams/ui-advisor.png; src/page.ts",
+    "acceptance": [
+      "Uygun saat, görüşme kararı, görev atama ve değerlendirme ekranları verilir.",
+      "SVG/PNG JIRA taskına eklenir; bağlantı yoruma yazılır."
+    ],
+    "tests": [],
+    "sprint": "Sprint 2"
+  },
+  {
+    "id": "S3-01",
+    "type": "Task",
+    "parent": "E-10",
+    "summary": "S3-01 | PostgreSQL veritabanını ve migrationları oluştur",
+    "description": "Sprint 3 teslimi. Kanıt: database/migrations/001_initial.sql; 002_meeting_lifecycle.sql",
+    "acceptance": [
+      "10 alan tablosu migration ile kurulur; ikinci çalıştırmada veri kaybı olmaz.",
+      "Komutlar README ve docs/sprints/sprint-3.md içinde belgelenir."
+    ],
+    "tests": [],
+    "sprint": "Sprint 3"
+  },
+  {
+    "id": "S3-02",
+    "type": "Task",
+    "parent": "E-10",
+    "summary": "S3-02 | ER diyagramı ve veri sözlüğünü hazırla",
+    "description": "Sprint 3 teslimi. Kanıt: docs/diagrams/er-diagram.svg; docs/diagrams/er-diagram.png; docs/design.md",
+    "acceptance": [
+      "ER SVG/PNG JIRA taskına eklenir; bağlantı yoruma yazılır.",
+      "Veri sözlüğü docs/design.md içindedir."
+    ],
+    "tests": [],
+    "sprint": "Sprint 3"
+  },
+  {
+    "id": "S3-03",
+    "type": "Task",
+    "parent": "E-10",
+    "summary": "S3-03 | Bütünlük kısıtları ve tetikleyicileri doğrula",
+    "description": "Sprint 3 teslimi. Kanıt: database/migrations; tests/database/integrity.test.ts",
+    "acceptance": [
+      "İki kişi sınırı, saat çakışması, tek aktif görüşme, sürüm kilidi ve immutable geçmiş DB kurallarıyla uygulanır."
+    ],
+    "tests": [],
+    "sprint": "Sprint 3"
+  },
+  {
+    "id": "S3-04",
+    "type": "Task",
+    "parent": "E-10",
+    "summary": "S3-04 | Örnek veri ve veritabanı testlerini çalıştır",
+    "description": "Sprint 3 teslimi. Kanıt: scripts/seed.ts; tests/database; docs/sprints/sprint-3.md",
+    "acceptance": [
+      "Seed demo hesapları (parola 123456, yalnız demo) ve örnek gruplar oluşturur.",
+      "26 PostgreSQL testi _test veritabanında geçer."
+    ],
+    "tests": [],
+    "sprint": "Sprint 3"
+  },
+  {
+    "id": "MVP-01",
+    "type": "Task",
+    "parent": "E-10",
+    "summary": "MVP-01 | Ara sınav için çalışan MVP demosu",
+    "description": "Sprint 3 teslimi. Kanıt: src/server.ts; src/page.ts; smoke testi 15/15 PASS",
+    "acceptance": [
+      "Demo giriş; grup/proje; uygun saat ve görüşme onayı; görev; dosya teslimi ve sürümleri; onay/düzeltme çalışır.",
+      "Öğrenci yalnız kendi grubunu, danışman yalnız sorumlu olduğu grupları görür."
+    ],
+    "tests": [],
+    "sprint": "Sprint 3"
   },
   {
     "id": "AN-01",

@@ -1,13 +1,18 @@
 # Öğrenci–Danışman Görüşme ve Proje Takip Sistemi
 
-SE342 projesinin **Sprint 1: gereksinim analizi** ve **Sprint 4: proje/veritabanı temeli** teslimleri. Sprint 2 ve 3'ün ayrıntılı öğretim üyesi yönergeleri kullanıcıdan bekleniyor; mevcut tasarım ve DB çıktıları bu aşamalar için kaynak olarak hazır.
+SE342 projesinin **çalışan MVP** teslimi: Sprint 1 (gereksinim analizi), Sprint 2 (UML + arayüz tasarımı), Sprint 3 (PostgreSQL veritabanı) ve Sprint 4 (proje temeli/GitHub) tamamlandı. Uygulama yerelde çalışır: demo giriş, grup/proje, görüşme planlama/onay, görev, dosya teslimi (sürümlü) ve danışman değerlendirmesi (onay/düzeltme) vardır.
 
-**Teknoloji:** TypeScript **7.0.2**, Bun **1.4.4**, PostgreSQL **16**, Drizzle ORM **0.45.4**. Platform web olarak seçildi. Bun HTTP sunucusu ve gerçek DB bağlantısı hazır; öğrenci/danışman arayüzleri ve işlevsel API uçları sonraki geliştirme işidir.
+**Teknoloji:** TypeScript **7.0.2**, Bun **1.4.4**, PostgreSQL **16**, Drizzle ORM **0.45.4**. Web uygulaması; ücretli hosting veya API anahtarı gerekmez, her şey kendi bilgisayarınızda çalışır.
+
+**Demo hesaplar** (seed sonrası, yalnız sınav demosu için): parola `123456` — danışman `danisman1@example.test`, öğrenciler `ogrenci1@example.test` ve `ogrenci2@example.test` (diğerleri: `danisman2@`, `ogrenci3@`, `ogrenci4@`).
 
 - [JIRA Backlog](https://aed-proje.atlassian.net/jira/software/c/projects/ODPT/boards/2/backlog)
 - [GitHub deposu](https://github.com/aerendem/se342-project)
 - [Gereksinim analizi ve iş kuralları](docs/requirements.md)
 - [Sprint 1 teslim kontrolü ve JIRA eşleştirmesi](docs/sprints/sprint-1.md)
+- [Sprint 2: UML, arayüz tasarımı ve JIRA düzenleme](docs/sprints/sprint-2.md)
+- [Sprint 3: Veritabanı yaratılması ve MVP](docs/sprints/sprint-3.md)
+- [Diyagramlar ve arayüz mockupları (SVG/PNG)](docs/diagrams/ui-student.png)
 - [Mimari, UML ve veri sözlüğü](docs/design.md)
 - [Test taslağı ve doğrulama sonuçları](docs/testing.md)
 - [JIRA, sprintler ve GitHub çalışma akışı](docs/jira.md)
@@ -25,7 +30,9 @@ bun run db:check
 bun run dev
 ```
 
-`http://127.0.0.1:3000/health` bağlantı hazırsa HTTP 200 döndürür. Bu bir altyapı endpointidir; henüz giriş ekranı veya çalışan ürün akışı bulunmaz.
+Sonra tarayıcıda **`http://127.0.0.1:3000`** adresini açın ve yukarıdaki demo hesaplardan biriyle giriş yapın. `/health` bağlantı kontrolü de aynı sunucudadır. macOS'ta `pg_ctl` locale hatası verirse komutları `LC_ALL=en_US.UTF-8 bun run db:local` biçiminde çalıştırın.
+
+Demo akışı: danışman uygun saat ekler → öğrenci görüşme talep eder → danışman onaylar/reddeder → danışman görev atar → öğrenci dosya teslim eder (PDF/ZIP/DOCX) → danışman onaylar veya düzeltme ister → öğrenci yeni sürüm yükler. Eski sürümler ve geri bildirimler korunur; öğrenci yalnız kendi grubunu, danışman yalnız sorumlu olduğu grupları görür.
 
 `db:local`, bu çalışma alanında `.context/postgres` altında ayrı bir küme ve `proje_takip` / `proje_takip_test` veritabanlarını oluşturur. Başka PostgreSQL kurulumunu değiştirmez. TCP kapalıdır; yalnız sahibi tarafından erişilebilen Unix soketi kullanılır. Tekrar çalıştırmak mevcut verileri korur. Durdurmak için `bun run db:stop` kullanın.
 
@@ -59,7 +66,7 @@ bun run test:db
 bun run jira:export
 ```
 
-İlk doğrulamada **3 izlenebilirlik testi ve 26 PostgreSQL testi geçti**. Ayrıntılar ve henüz yürütülmeyen ürün testleri [test planında](docs/testing.md).
+Bu teslimde **6 birim testi (3 izlenebilirlik + 3 MVP dosya yardımcısı) ve 26 PostgreSQL testi geçti**; ayrıca giriş→görüşme→görev→teslim→düzeltme→onay akışı gerçek API üzerinden smoke testiyle doğrulandı (15/15). Ayrıntılar [test planında](docs/testing.md).
 
 ## Dosya düzeni
 

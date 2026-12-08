@@ -12,6 +12,8 @@ export const epics = [
   { id: "E-06", title: "Kalite ve kullanıcı kabulü", goal: "Gereksinimler ölçülebilir testlere ve kabul kanıtlarına bağlanır." },
   { id: "E-07", title: "Sprint 4: proje ve veritabanı temeli", goal: "TypeScript 7, Bun, PostgreSQL, modeller, DB bağlantısı ve GitHub entegrasyonu hazırlanır." },
   { id: "E-08", title: "Gereksinim analizi ve paydaş kararları", goal: "Amaç, kapsam, roller, açık sorular ve varsayımlar JIRA üzerinde gözden geçirilebilir." },
+  { id: "E-09", title: "Sprint 2: UML ve arayüz tasarımı", goal: "UML diyagramları ve öğrenci/danışman arayüz tasarımları ilgili JIRA kayılarına SVG/PNG ek ve bağlantı olarak verilir." },
+  { id: "E-10", title: "Sprint 3: Veritabanı yaratılması ve MVP", goal: "PostgreSQL şeması, ER diyagramı, bütünlük testleri ve çalışan MVP demosu teslim edilir." },
 ];
 
 export const requirements: Requirement[] = [
@@ -53,6 +55,23 @@ export const sprint4 = [
   {id:"S4-06",title:"GitHub deposu ve CI doğrulamasını hazırla",acceptance:["Kod ve belgeler GitHub deposunda sürümlenir.","Push/PR sonrasında TypeScript ve PostgreSQL testlerini çalıştıran GitHub Actions işi bulunur."],evidence:"https://github.com/aerendem/se342-project; .github/workflows/ci.yml"},
   {id:"S4-07",title:"JIRA–GitHub geliştirme bağlantısını kur",acceptance:["JIRA projesinde GitHub depo bağlantısı bulunur.","GitHub for Atlassian yetkilendirmesi yapılır ve iş anahtarlı branch/commit/PR JIRA'da doğrulanır."],evidence:"JIRA development panel ve GitHub bağlantı kaydı; entegrasyon doğrulanmadan Done yapılmaz"},
   {id:"S4-08",title:"UML, gereksinim ve test izlenebilirlik belgelerini sürümle",acceptance:["Amaç, kapsam, roller, işlevsel/işlevsel olmayan gereksinimler ve açık sorular belgelenir.","Kullanım senaryosu, sınıf/veri modeli, durum ve sıralama diyagramları bulunur.","Her gereksinim en az bir kabul kriterine ve test kimliğine bağlıdır."],evidence:"docs/requirements.md, docs/design.md, docs/testing.md, planning/traceability.csv"},
+];
+
+export const sprint2 = [
+  {id:"S2-01",title:"Kullanım senaryosu diyagramını JIRA'ya ekle",acceptance:["Öğrenci ve danışman aktörleri ile temel kullanım durumları gösterilir.","SVG ve PNG kopyaları ilgili JIRA taskına eklenir; yoruma GitHub bağlantısı yazılır."],evidence:"docs/diagrams/use-case.svg; docs/diagrams/use-case.png; docs/sprints/sprint-2.md"},
+  {id:"S2-02",title:"Sınıf diyagramını JIRA'ya ekle",acceptance:["10 model ve ilişkileri alan adlarıyla gösterilir.","SVG/PNG JIRA taskına eklenir; bağlantı yoruma yazılır."],evidence:"docs/diagrams/class-diagram.svg; docs/diagrams/class-diagram.png"},
+  {id:"S2-03",title:"Görüşme ve görev durum diyagramlarını ekle",acceptance:["Görüşme: pending/approved/rejected/cancelled geçişleri gösterilir.","Görev: todo/in_progress/submitted/revision_requested/approved geçişleri gösterilir."],evidence:"docs/diagrams/state-diagrams.svg; docs/diagrams/state-diagrams.png"},
+  {id:"S2-04",title:"Teslim ve değerlendirme sıralama diyagramını ekle",acceptance:["Öğrenci, API, PostgreSQL, dosya deposu ve danışman adımları sıralanır.","SVG/PNG JIRA taskına eklenir; bağlantı yoruma yazılır."],evidence:"docs/diagrams/sequence-diagram.svg; docs/diagrams/sequence-diagram.png"},
+  {id:"S2-05",title:"Öğrenci arayüz tasarımını ekle",acceptance:["Giriş ve öğrenci paneli ekranları SVG/PNG mockup olarak verilir.","Mockup, çalışan MVP ekranlarıyla aynı akışı gösterir."],evidence:"docs/diagrams/ui-student.svg; docs/diagrams/ui-student.png; src/page.ts"},
+  {id:"S2-06",title:"Danışman arayüz tasarımını ekle",acceptance:["Uygun saat, görüşme kararı, görev atama ve değerlendirme ekranları verilir.","SVG/PNG JIRA taskına eklenir; bağlantı yoruma yazılır."],evidence:"docs/diagrams/ui-advisor.svg; docs/diagrams/ui-advisor.png; src/page.ts"},
+];
+
+export const sprint3 = [
+  {id:"S3-01",title:"PostgreSQL veritabanını ve migrationları oluştur",acceptance:["10 alan tablosu migration ile kurulur; ikinci çalıştırmada veri kaybı olmaz.","Komutlar README ve docs/sprints/sprint-3.md içinde belgelenir."],evidence:"database/migrations/001_initial.sql; 002_meeting_lifecycle.sql"},
+  {id:"S3-02",title:"ER diyagramı ve veri sözlüğünü hazırla",acceptance:["ER SVG/PNG JIRA taskına eklenir; bağlantı yoruma yazılır.","Veri sözlüğü docs/design.md içindedir."],evidence:"docs/diagrams/er-diagram.svg; docs/diagrams/er-diagram.png; docs/design.md"},
+  {id:"S3-03",title:"Bütünlük kısıtları ve tetikleyicileri doğrula",acceptance:["İki kişi sınırı, saat çakışması, tek aktif görüşme, sürüm kilidi ve immutable geçmiş DB kurallarıyla uygulanır."],evidence:"database/migrations; tests/database/integrity.test.ts"},
+  {id:"S3-04",title:"Örnek veri ve veritabanı testlerini çalıştır",acceptance:["Seed demo hesapları (parola 123456, yalnız demo) ve örnek gruplar oluşturur.","26 PostgreSQL testi _test veritabanında geçer."],evidence:"scripts/seed.ts; tests/database; docs/sprints/sprint-3.md"},
+  {id:"MVP-01",title:"Ara sınav için çalışan MVP demosu",acceptance:["Demo giriş; grup/proje; uygun saat ve görüşme onayı; görev; dosya teslimi ve sürümleri; onay/düzeltme çalışır.","Öğrenci yalnız kendi grubunu, danışman yalnız sorumlu olduğu grupları görür."],evidence:"src/server.ts; src/page.ts; smoke testi 15/15 PASS"},
 ];
 
 export const questions = [
