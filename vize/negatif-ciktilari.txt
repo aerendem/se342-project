@@ -1,0 +1,21 @@
+--- Deneme 1 (FR-02): talep, teknisyen rolünde olmayan kullanıcıya (müşteri) atanamaz ---
+BEGIN
+INSERT 0 1
+psql:negatif-denemeler.sql:11: ERROR:  Talep yalnizca teknisyen rolundeki kullaniciya atanabilir
+BAĞLAM:  PL/pgSQL function teknisyen_rol_kontrolu() line 6 at RAISE
+ROLLBACK
+--- Deneme 2 (FR-04): aynı talebe ikinci fiyat teklifi girilemez ---
+BEGIN
+psql:negatif-denemeler.sql:17: ERROR:  duplicate key value violates unique constraint "fiyat_teklifleri_talep_id_key"
+AYRINTI:  Key (talep_id)=(30000000-0000-4000-8000-000000000005) already exists.
+ROLLBACK
+--- Deneme 3 (FR-06): kabul edilmemiş teklifte onarım başlatılamaz ---
+BEGIN
+psql:negatif-denemeler.sql:23: ERROR:  Teklif kabul edilmeden onarim baslayamaz
+BAĞLAM:  PL/pgSQL function onarim_kabul_kontrolu() line 7 at RAISE
+ROLLBACK
+--- Deneme 4 (FR-03): talebe atanmamış teknisyen teklif giremez ---
+BEGIN
+psql:negatif-denemeler.sql:29: ERROR:  insert or update on table "fiyat_teklifleri" violates foreign key constraint "fiyat_teklifleri_talep_id_teknisyen_id_fkey"
+AYRINTI:  Key (talep_id, teknisyen_id)=(30000000-0000-4000-8000-000000000003, 10000000-0000-4000-8000-000000000005) is not present in table "servis_talepleri".
+ROLLBACK

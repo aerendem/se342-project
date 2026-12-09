@@ -1,0 +1,24 @@
+--- Sorgu 1: Seçilen teknisyene atanmış açık servis talepleri ---
+               talep_id               |   musteri   |        tur         |    marka_model     |     durum      |         acilis_tarihi         
+--------------------------------------+-------------+--------------------+--------------------+----------------+-------------------------------
+ 30000000-0000-4000-8000-000000000003 | Ayşe Yılmaz | Cep Telefonu       | Samsung Galaxy A54 | atandi         | 2026-12-09 10:58:16.03823+03
+ 30000000-0000-4000-8000-000000000005 | Ayşe Yılmaz | Dizüstü Bilgisayar | Lenovo IdeaPad 5   | teklif_verildi | 2026-12-09 10:58:16.039061+03
+(2 satır)
+
+--- Sorgu 2: Müşteri kararı bekleyen fiyat teklifleri ---
+              teklif_id               |               talep_id               |   musteri   | teknisyen |  tutar  |       olusturma_tarihi        
+--------------------------------------+--------------------------------------+-------------+-----------+---------+-------------------------------
+ 641f7d7c-67ad-4814-b5b5-13b2b82d823d | 30000000-0000-4000-8000-000000000005 | Ayşe Yılmaz | Ali Vural | 2750.00 | 2026-12-09 10:58:16.039417+03
+(1 satır)
+
+--- Ek sorgu: Talep 1 durum geçmişi (kronolojik) ---
+ id |  onceki_durum  |   yeni_durum   | degistiren  |       rol        |             zaman             
+----+----------------+----------------+-------------+------------------+-------------------------------
+  1 |                | acik           | Ayşe Yılmaz | musteri          | 2026-12-09 10:58:16.034068+03
+  2 | acik           | atandi         | Zeynep Kaya | servis_gorevlisi | 2026-12-09 10:58:16.035539+03
+  3 | atandi         | inceleniyor    | Ali Vural   | teknisyen        | 2026-12-09 10:58:16.035901+03
+  4 | inceleniyor    | teklif_verildi | Ali Vural   | teknisyen        | 2026-12-09 10:58:16.036449+03
+  5 | teklif_verildi | onarimda       | Ali Vural   | teknisyen        | 2026-12-09 10:58:16.03673+03
+  6 | onarimda       | tamamlandi     | Ali Vural   | teknisyen        | 2026-12-09 10:58:16.036887+03
+(6 satır)
+
